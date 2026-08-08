@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Aplikasi Pengujian</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main>
+    <div class="login-brand">
+      <img src="file:///C:/Users/HP/Downloads/Logo_Badan_Karantina_Indonesia%20(1).png" alt="Logo Badan Karantina Indonesia">
+      <strong>Badan Karantina Indonesia</strong>
+      <span>Aplikasi Pengujian Organoleptik</span>
+    </div>
+    <section class="card">
+      <h1>Masuk ke Sistem</h1>
+      <p>Silakan login untuk mengakses aplikasi pengujian sensori.</p>
+      <div class="auth-logo">
+        <div class="auth-logo-mark">
+          <img src="file:///C:/Users/HP/Downloads/Logo_Badan_Karantina_Indonesia%20(1).png" alt="">
+        </div>
+        <div>
+          <strong>Laboratorium Penguji</strong>
+          <span>Balai Karantina Sulawesi Tenggara</span>
+        </div>
+      </div>
+      <form id="loginForm">
+        <label>
+          Email / Username
+          <input type="text" name="email" placeholder="nama@email.com" required>
+        </label>
+        <label>
+          Kata Sandi
+          <input type="password" name="password" placeholder="Masukkan kata sandi" required>
+        </label>
+        <button type="submit">Masuk</button>
+      </form>
+      <div id="loginMessage" class="message" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>

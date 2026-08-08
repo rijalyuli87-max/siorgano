@@ -1,0 +1,2867 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aplikasi Pengujian Organoleptik</title>
+  <style>
+    :root {
+      --ink: #2a1b1a;
+      --muted: #74625a;
+      --line: #ead9b8;
+      --panel: #ffffff;
+      --soft: #fbf6eb;
+      --blue: #5b2d2d;
+      --teal: #10383d;
+      --amber: #ffc85a;
+      --red: #b42318;
+      --green: #257a3e;
+      --shadow: 0 12px 36px rgba(31, 41, 51, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(110deg, rgba(255,200,90,.14), rgba(91,45,45,.08)),
+        var(--soft);
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+
+    button:active { transform: translateY(1px); }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+
+    aside {
+      background: linear-gradient(180deg, #10383d, #2a1b1a 76%);
+      color: white;
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+      color: #10383d;
+      box-shadow: 0 0 0 2px rgba(255,200,90,.7);
+      overflow: hidden;
+      padding: 4px;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 12px;
+      margin: 3px 0 0;
+      color: #b8d1dd;
+    }
+
+    .nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav button {
+      width: 100%;
+      color: #fff1c9;
+      background: transparent;
+      border: 1px solid transparent;
+      text-align: left;
+      padding: 12px 12px;
+      border-radius: 8px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav button.active,
+    .nav button:hover {
+      background: rgba(255,200,90,.16);
+      border-color: rgba(255,200,90,.34);
+      color: white;
+    }
+
+    .side-note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,200,90,.28);
+      color: #ffe5a9;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    main {
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .topbar h2 {
+      font-size: 26px;
+      margin: 0 0 6px;
+      letter-spacing: 0;
+    }
+
+    .topbar p {
+      color: var(--muted);
+      margin: 0;
+      max-width: 860px;
+      line-height: 1.5;
+    }
+
+    .hero-strip {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .scene {
+      min-height: 170px;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.86) 0 7%, transparent 8%),
+        linear-gradient(135deg, #10383d, #5b2d2d 54%, #ffc85a);
+      box-shadow: var(--shadow);
+    }
+
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 28px 30px 34px 32px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.92) 0 24%, transparent 24% 29%, rgba(255,255,255,.9) 29% 53%, transparent 53% 58%, rgba(255,255,255,.88) 58% 82%, transparent 82%),
+        linear-gradient(#eaf6f8, #c7e1e5);
+      border-radius: 8px;
+      box-shadow: 0 18px 30px rgba(9, 31, 43, .22);
+    }
+
+    .scene::after {
+      content: "";
+      position: absolute;
+      left: 72px;
+      right: 70px;
+      bottom: 42px;
+      height: 24px;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 30% 50%, #dbe8e9 0 16%, transparent 17%),
+        radial-gradient(ellipse at 58% 50%, #f0c27b 0 17%, transparent 18%),
+        linear-gradient(90deg, #7aa6a8, #e7eef0 45%, #b7cdd3);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .metric {
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(42, 27, 26, .08);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .metric strong {
+      font-size: 24px;
+    }
+
+    .section {
+      background: rgba(255,253,248,.86);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(42, 27, 26, .08);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-title h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      min-width: 0;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px 11px;
+      background: white;
+      color: var(--ink);
+      min-height: 42px;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid rgba(255,200,90,.26);
+      border-color: var(--blue);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .btn {
+      min-height: 40px;
+      padding: 10px 13px;
+      border-radius: 7px;
+      background: var(--blue);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .btn.secondary {
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn.danger {
+      background: #fff5f5;
+      color: var(--red);
+      border: 1px solid #f3b4af;
+    }
+
+    .btn.good {
+      background: var(--teal);
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      flex: 0 0 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    th {
+      background: #fff0c8;
+      color: #5b2d2d;
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .scroll {
+      overflow: auto;
+      border-radius: 8px;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 8px;
+      color: var(--ink);
+      font-size: 12px;
+      border: 1px solid var(--line);
+      border-top: 0;
+      background: #ffffff;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .pagination label {
+      display: inline-flex;
+      grid-template-columns: none;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .pagination select {
+      width: 54px;
+      min-height: 30px;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .pagination-button {
+      width: 28px;
+      height: 28px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .pagination-button:hover:not(:disabled) {
+      background: #edf2f7;
+      color: var(--ink);
+    }
+
+    .pagination-button:disabled {
+      opacity: .38;
+      cursor: default;
+    }
+
+    .pagination-pages {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #fff0c8;
+      color: #5b2d2d;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill.warn {
+      color: #5b2d2d;
+      background: #ffe5a9;
+    }
+
+    .pill.fail {
+      color: var(--red);
+      background: #fff1f0;
+    }
+
+    .pill.special {
+      color: #ffffff;
+      background: #5b2d2d;
+    }
+
+    .rubric {
+      display: grid;
+      gap: 12px;
+    }
+
+    .criterion {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .criterion-head {
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff7e6;
+      border-bottom: 1px solid var(--line);
+      font-weight: 700;
+    }
+
+    .options {
+      display: grid;
+    }
+
+    .option {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 12px;
+      padding: 10px 12px;
+      border-bottom: 1px solid #edf1f4;
+      align-items: start;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .option:last-child { border-bottom: 0; }
+
+    .option input {
+      min-height: 0;
+      width: 18px;
+      height: 18px;
+      margin: 0 7px 0 0;
+      vertical-align: text-bottom;
+    }
+
+    .score-badge {
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .empty {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.62);
+    }
+
+    .report {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    .report h3, .report h4 { margin-top: 0; }
+
+    .summary-table th {
+      background: #5b2d2d;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .summary-table td {
+      text-align: center;
+    }
+
+    .summary-table td:first-child {
+      text-align: left;
+    }
+
+    .summary-pass {
+      background: #c6efce;
+      color: #008000;
+      font-weight: 700;
+    }
+
+    .summary-fail {
+      background: #ffc7ce;
+      color: #9c0006;
+      font-weight: 700;
+    }
+
+    .letterhead {
+      display: grid;
+      grid-template-columns: 88px 1fr 88px;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      color: #111827;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 3px double #111827;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .letterhead-logo {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      justify-self: center;
+    }
+
+    .letterhead-spacer {
+      width: 78px;
+      height: 78px;
+    }
+
+    .letterhead strong {
+      display: block;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .letterhead span {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .signature {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 16px;
+      margin-top: 28px;
+      align-items: end;
+    }
+
+    .signature-card {
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .signature-title {
+      margin-bottom: 86px;
+    }
+
+    .signature-name {
+      min-height: 22px;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+    }
+
+    .signature-nip {
+      margin-top: 5px;
+      min-height: 20px;
+    }
+
+    .sign-box {
+      height: 86px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 10mm;
+      }
+
+      body { background: white; }
+      aside, .no-print, .topbar, .hero-strip { display: none !important; }
+      .app { display: block; }
+      main { padding: 0; }
+      .section, .report {
+        box-shadow: none;
+        border: 0;
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+      }
+      .report {
+        width: 100%;
+        font-size: 10.5px;
+        color: #111827;
+      }
+      .report h3 {
+        font-size: 14px;
+        text-align: center;
+        margin: 8px 0 10px;
+      }
+      .report h4 {
+        font-size: 11px;
+        margin: 10px 0 5px;
+      }
+      .report p {
+        margin: 5px 0;
+        line-height: 1.35;
+      }
+      .letterhead {
+        grid-template-columns: 72px 1fr 72px;
+        gap: 10px;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+      .letterhead-logo,
+      .letterhead-spacer {
+        width: 66px;
+        height: 66px;
+      }
+      .letterhead strong { font-size: 16px; }
+      .letterhead span { font-size: 13.5px; }
+      table {
+        table-layout: fixed;
+        page-break-inside: auto;
+      }
+      tr { page-break-inside: avoid; }
+      th, td {
+        padding: 4px 5px;
+        font-size: 9px;
+        line-height: 1.22;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+      .summary-table th,
+      .summary-table td {
+        font-size: 10px;
+        padding: 5px 6px;
+      }
+      .scroll {
+        overflow: visible;
+      }
+      .signature {
+        margin-top: 16px;
+      }
+      .signature-title {
+        margin-bottom: 56px;
+      }
+      .sign-box {
+        height: 56px;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      aside {
+        position: static;
+        height: auto;
+      }
+      .nav { grid-template-columns: repeat(3, 1fr); }
+      .hero-strip { grid-template-columns: 1fr; }
+      .grid, .grid.three, .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      main { padding: 16px; }
+      .nav { grid-template-columns: 1fr; }
+      .grid, .grid.three, .grid.two, .metrics, .signature { grid-template-columns: 1fr; }
+      .topbar { display: block; }
+      .section-title { display: block; }
+      .section-title .actions { margin-top: 10px; }
+      th, td { min-width: 130px; }
+      .option { grid-template-columns: 62px 1fr; }
+      .pagination {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="file:///C:/Users/HP/Downloads/Logo_Badan_Karantina_Indonesia%20(1).png" alt="">
+        </div>
+        <div>
+          <h1>Organoleptik Lab</h1>
+        </div>
+      </div>
+      <nav class="nav no-print" aria-label="Menu utama">
+        <button type="button" class="active" data-view="samples" title="Input data sampel">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="M8 8h8"></path><path d="M8 12h8"></path><path d="M8 16h5"></path></svg>
+          Input Sampel
+        </button>
+        <button type="button" data-view="tests" title="Data pengujian">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6l1 3h3v15H5V6h3z"></path><path d="m9 14 2 2 4-5"></path></svg>
+          Data Pengujian
+        </button>
+        <button type="button" data-view="reports" title="Laporan pengujian">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"></path><path d="M14 2v6h6"></path><path d="M9 14h6"></path><path d="M9 18h8"></path></svg>
+          Laporan Sementara
+        </button>
+        <button type="button" data-view="results" title="Hasil data sampel yang telah diuji">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+          Hasil Data Sampel
+        </button>
+        <button type="button" data-view="finalReport" title="Laporan hasil uji">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V4a2 2 0 0 1 2-2h12v20H6a2 2 0 0 1-2-2.5Z"></path><path d="M8 7h6"></path><path d="M8 11h6"></path><path d="M8 15h4"></path></svg>
+          Laporan Hasil Uji
+        </button>
+        <button type="button" data-view="reportResults" title="Hasil data laporan hasil uji">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+          Hasil Data Laporan
+        </button>
+        <button type="button" data-view="assessors" title="Data panelis atau asesor">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Data Panelis / Asesor
+        </button>
+        <button type="button" class="admin-only hidden" data-view="accounts" title="Kelola akun register">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle><path d="M17 11l2 2 4-4"></path></svg>
+          Akun Register
+        </button>
+      </nav>
+      <div class="side-note">
+        Data tersimpan di browser perangkat ini. Gunakan ekspor excel untuk cadangan atau pemindahan data antar komputer.
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div>
+          <h2 id="pageTitle">Input Data Sampel</h2>
+          <p id="pageLead">Kelola kode sampel, komoditi, pemohon, jenis sampel, wadah, kondisi, lokasi, suhu, dan informasi pengujian sesuai format pelaporan sensori produk perikanan.</p>
+        </div>
+        <div class="actions no-print">
+          <span id="welcomeLabel" class="pill" style="display:none; gap:8px; align-items:center;"></span>
+          <a id="registerLink" class="btn secondary" href="register.html" style="text-decoration:none">Daftar</a>
+          <button class="btn secondary" id="logoutBtn" type="button">Logout</button>
+          <button class="btn secondary" id="exportBtn" title="Ekspor database Excel">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+            Ekspor Excel
+          </button>
+          <label class="btn secondary" title="Impor data sampel Excel">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V9"></path><path d="m7 14 5-5 5 5"></path><path d="M5 3h14"></path></svg>
+            Impor
+            <input id="importFile" type="file" accept=".xls,.html,.htm,.csv,application/vnd.ms-excel,text/html,text/csv" class="hidden">
+          </label>
+        </div>
+      </div>
+
+      <div class="hero-strip no-print">
+        <div class="scene" role="img" aria-label="Ilustrasi meja bilik pencicipan laboratorium sensori"></div>
+        <div class="metrics" aria-label="Ringkasan database">
+          <div class="metric"><span>Total Sampel</span><strong id="metricSamples">0</strong></div>
+          <div class="metric"><span>Data Panelis</span><strong id="metricTests">0</strong></div>
+          <div class="metric"><span>Memenuhi</span><strong id="metricPass">0</strong></div>
+          <div class="metric"><span>Belum Diuji</span><strong id="metricUntested">0</strong></div>
+        </div>
+      </div>
+
+      <section id="view-samples" class="view">
+        <div class="section">
+          <div class="section-title">
+            <h3>Form Input Data Sampel</h3>
+            <div class="actions">
+              <button class="btn secondary" id="exportSamplesBtn" type="button" title="Ekspor data sampel ke Excel">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+                Ekspor Sampel
+              </button>
+            </div>
+            <span class="pill">Kode sampel sebagai indeks</span>
+          </div>
+          <form id="sampleForm">
+            <div class="grid">
+              <label>Kode Sampel
+                <input name="code" required placeholder="IK-001">
+              </label>
+              <label>Nama Komoditi
+                <input name="commodity" required placeholder="Ikan kembung">
+              </label>
+              <label>Nama Pemohon / Perusahaan
+                <input name="applicant" required placeholder="CV Mina Segar">
+              </label>
+              <label>Jenis Sampel
+                <select name="sampleType" required></select>
+              </label>
+              <label>Wadah
+                <input name="container" placeholder="Wadah netral / plastik PE">
+              </label>
+              <label>Kondisi Sampel
+                <select name="condition">
+                  <option>Segar</option>
+                  <option>Beku</option>
+                  <option>Hidup</option>
+                  <option>Olahan</option>
+                  <option>Kering</option>
+                  <option>Dimasak</option>
+                </select>
+              </label>
+              <label>Lokasi Pengambilan Data
+                <select name="location">
+                  <option>Laboratorium</option>
+                  <option>Lapang</option>
+                </select>
+              </label>
+              <label>Tanggal Pengujian
+                <input name="date" type="date">
+              </label>
+              <label>Suhu Ruangan (°C)
+                <input name="roomTemp" type="number" step="0.1" placeholder="25">
+              </label>
+              <label>Suhu Sampel (°C)
+                <input name="sampleTemp" type="number" step="0.1" placeholder="4">
+              </label>
+              <label>Jumlah Sampel
+                <input name="sampleCount" type="number" min="1" value="1">
+              </label>
+              <label>Standar Mutu Minimum
+                <input name="qualityStandard" type="number" min="1" max="9" step="0.1" value="7">
+              </label>
+            </div>
+            <label style="margin-top:12px">Catatan Persiapan dan Penyajian
+              <textarea name="notes" placeholder="Contoh: disajikan di bilik pencicipan, tersedia air minum, biji kopi, tisu, dan peralatan sesuai jenis contoh."></textarea>
+            </label>
+            <div class="actions">
+              <button class="btn" type="submit" id="saveSampleBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5V3h11l3 3z"></path><path d="M17 21v-8H7v8"></path><path d="M7 3v5h8"></path></svg>
+                Simpan Sampel
+              </button>
+              <button class="btn secondary" type="button" id="resetSampleBtn">Bersihkan</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="section">
+          <div class="section-title">
+            <h3>Daftar Sampel</h3>
+            <div class="actions">
+              <button class="btn secondary" id="exportSampleListBtn" type="button" title="Ekspor daftar sampel ke Excel">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+                Ekspor Daftar Sampel
+              </button>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Komoditi</th>
+                  <th>Pemohon</th>
+                  <th>Jenis</th>
+                  <th>Kondisi</th>
+                  <th>Lokasi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="sampleRows"></tbody>
+            </table>
+          </div>
+          <div id="samplesPagination"></div>
+        </div>
+      </section>
+
+      <section id="view-tests" class="view hidden">
+        <div class="section">
+          <div class="section-title">
+            <h3>Data Sampel Belum Diuji</h3>
+            <span class="pill warn">Minimal 2 asesor / panelis per sampel</span>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Komoditi</th>
+                  <th>Jenis Sampel</th>
+                  <th>Jumlah Asesor</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="untestedSampleRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">
+            <h3>Data Pengujian Panelis</h3>
+            <span class="pill warn">Skor mengikuti lembar sensori</span>
+          </div>
+          <form id="testForm">
+            <div class="grid three">
+              <label>Kode Sampel
+                <select name="sampleCode" required></select>
+              </label>
+              <label>Nama Panelis / Asesor
+                <select name="panelistId" required></select>
+              </label>
+              <label>Tanggal
+                <input name="date" type="date">
+              </label>
+            </div>
+            <div id="rubricWrap" class="rubric" style="margin-top:14px"></div>
+            <div class="actions">
+              <button class="btn good" type="submit">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"></path></svg>
+                Simpan Penilaian
+              </button>
+              <button class="btn secondary" type="button" id="resetTestBtn">Bersihkan</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="section">
+          <div class="section-title">
+            <h3>Matriks Respon</h3>
+          </div>
+          <div class="grid four" style="margin-bottom:12px">
+            <label>Cari
+              <input id="testSearch" type="search" placeholder="Kode, komoditi, panelis, tanggal, atau nilai">
+            </label>
+            <label>Panelis / Asesor
+              <select id="testAssessorFilter"><option value="">Semua panelis / asesor</option></select>
+            </label>
+            <label>Tanggal Awal
+              <input id="testDateStart" type="date">
+            </label>
+            <label>Tanggal Akhir
+              <input id="testDateEnd" type="date">
+            </label>
+          </div>
+          <div id="responseMatrix"></div>
+        </div>
+      </section>
+
+      <section id="view-results" class="view hidden">
+        <div class="section">
+          <div class="section-title">
+            <h3>Hasil Data Sampel</h3>
+            <div class="actions">
+              <button class="btn secondary" id="exportResultsBtn" type="button" title="Ekspor hasil data sampel ke Excel">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+                Ekspor Hasil
+              </button>
+            </div>
+            <span class="pill">Sampel yang telah diuji</span>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Komoditi</th>
+                  <th>Jumlah Panelis</th>
+                  <th>Rerata</th>
+                  <th>Kesimpulan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="resultsRows"></tbody>
+            </table>
+          </div>
+          <div id="resultsPagination"></div>
+        </div>
+      </section>
+
+      <section id="view-reports" class="view hidden">
+        <div class="section no-print">
+          <div class="section-title">
+            <h3>Pilih Laporan Hasil Uji Sementara</h3>
+            <div class="actions">
+              <button class="btn good" id="calculateReportBtn" title="Hitung hasil penilaian" type="button">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16v18H4z"></path><path d="M8 7h8"></path><path d="M8 11h2"></path><path d="M14 11h2"></path><path d="M8 15h2"></path><path d="M14 15h2"></path></svg>
+                Hitung Hasil
+              </button>
+              <button class="btn secondary" id="printBtn" title="Cetak atau simpan PDF" type="button">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v8H6z"></path></svg>
+                Cetak
+              </button>
+            </div>
+          </div>
+          <div class="grid two">
+            <label>Kode Sampel
+              <select id="reportSample"></select>
+            </label>
+            <label>Penanggung Jawab Mutu
+              <select id="qualityOfficerAssessor" aria-label="Pilih panelis atau asesor untuk penanggung jawab mutu"></select>
+            </label>
+          </div>
+          <div class="grid two" style="margin-top:12px">
+            <label>Nama Penanggung Jawab
+              <input id="qualityOfficer" placeholder="Nama penanggung jawab mutu">
+            </label>
+            <label>NIP Penanggung Jawab
+              <input id="qualityOfficerNip" placeholder="NIP penanggung jawab mutu">
+            </label>
+          </div>
+        </div>
+        <div id="reportOutput"></div>
+      </section>
+
+      <section id="view-finalReport" class="view hidden">
+        <div class="section no-print">
+          <div class="section-title">
+            <h3>Pilih Laporan Hasil Uji</h3>
+            <div class="actions">
+              <button class="btn good" id="calculateFinalReportBtn" title="Hitung laporan hasil uji" type="button">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16v18H4z"></path><path d="M8 7h8"></path><path d="M8 11h2"></path><path d="M14 11h2"></path><path d="M8 15h2"></path><path d="M14 15h2"></path></svg>
+                Hitung Hasil
+              </button>
+              <button class="btn secondary" id="printFinalBtn" title="Cetak atau simpan PDF" type="button">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v8H6z"></path></svg>
+                Cetak
+              </button>
+            </div>
+          </div>
+          <div class="grid two">
+            <label>Kode Sampel
+              <select id="finalReportSample"></select>
+            </label>
+            <label>Penanggung Jawab Mutu
+              <select id="finalQualityOfficerAssessor" aria-label="Pilih panelis atau asesor untuk penanggung jawab mutu"></select>
+            </label>
+          </div>
+          <div class="grid two" style="margin-top:12px">
+            <label>Nama Penanggung Jawab
+              <input id="finalQualityOfficer" placeholder="Nama penanggung jawab mutu">
+            </label>
+            <label>NIP Penanggung Jawab
+              <input id="finalQualityOfficerNip" placeholder="NIP penanggung jawab mutu">
+            </label>
+          </div>
+        </div>
+        <div id="finalReportOutput"></div>
+      </section>
+
+      <section id="view-reportResults" class="view hidden">
+        <div class="section">
+          <div class="section-title">
+            <h3>Hasil Data Laporan Hasil Uji</h3>
+            <span class="pill">Laporan akhir per sampel</span>
+            <div class="actions no-print">
+              <button class="btn secondary" id="exportReportResultsBtn" title="Ekspor laporan hasil uji ke Excel">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+                Ekspor Excel
+              </button>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Komoditi</th>
+                  <th>Jumlah Panelis</th>
+                  <th>Rerata</th>
+                  <th>Keputusan Statistik</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="reportResultsRows"></tbody>
+            </table>
+          </div>
+          <div id="reportResultsPagination"></div>
+        </div>
+      </section>
+
+      <section id="view-assessors" class="view hidden">
+        <div class="section">
+          <div class="section-title">
+            <h3>Data Panelis / Asesor</h3>
+            <span class="pill">Simpan nama dan NIP panelis yang akan dipilih pada penilaian.</span>
+          </div>
+          <form id="assessorForm">
+            <div class="grid three">
+              <label>Nama Panelis / Asesor
+                <input id="assessorName" name="name" required placeholder="Nama asesor/panelis">
+              </label>
+              <label>NIP
+                <input id="assessorNip" name="nip" required placeholder="NIP panelis/asesor">
+              </label>
+              <div></div>
+            </div>
+            <div class="actions">
+              <button class="btn good" type="submit">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"></path></svg>
+                Simpan Panelis
+              </button>
+              <button class="btn secondary" type="button" id="resetAssessorBtn">Bersihkan</button>
+            </div>
+          </form>
+          <div class="scroll" style="margin-top:12px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama</th>
+                  <th>NIP</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="assessorRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-accounts" class="view hidden">
+        <div class="section">
+          <div class="section-title">
+            <h3>Tabel Akun Register</h3>
+            <span class="pill special">Khusus admin</span>
+          </div>
+          <form id="accountForm">
+            <div class="grid">
+              <label>Nama Lengkap
+                <input id="accountName" name="name" required placeholder="Nama akun">
+              </label>
+              <label>Username
+                <input id="accountUsername" name="username" required placeholder="username">
+              </label>
+              <label>Email
+                <input id="accountEmail" name="email" type="email" required placeholder="nama@email.com">
+              </label>
+              <label>Password
+                <input id="accountPassword" name="password" required placeholder="Password akun">
+              </label>
+            </div>
+            <div class="actions">
+              <button class="btn good" type="submit">Simpan Akun</button>
+              <button class="btn secondary" type="button" id="resetAccountBtn">Bersihkan</button>
+            </div>
+          </form>
+          <div class="scroll" style="margin-top:12px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama</th>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Password</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="accountRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = "organoleptik-sni-2346-app-v1";
+      const USER_STORAGE_KEY = "organoleptik-users";
+      const ADMIN_USERNAME = "4dm1nkU";
+      if (!localStorage.getItem('organoleptik-users')) {
+        localStorage.setItem('organoleptik-users', JSON.stringify([]));
+      }
+      if (!localStorage.getItem('auth-session')) {
+        window.location.href = 'login.html';
+      }
+      const session = JSON.parse(localStorage.getItem('auth-session') || '{}');
+      const isAdmin = session.role === 'admin' || session.username === ADMIN_USERNAME;
+      const today = () => new Date().toISOString().slice(0, 10);
+      const uid = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
+
+    const rubrics = {
+      "Ikan Segar": [
+        { group: "Kenampakan", name: "Mata", options: [[9, "Bola mata cembung, kornea dan pupil jernih, mengkilap spesifik jenis ikan"], [7, "Bola mata rata, kornea agak keruh dan pupil agak keabu-abuan, agak mengkilap spesifik jenis ikan"], [5, "Bola mata cekung, kornea keruh dan pupil keabu-abuan, tidak mengkilap spesifik jenis ikan"]] },
+        { group: "Kenampakan", name: "Insang", options: [[9, "Warna insang merah darah atau merah kecoklatan dengan sedikit lendir agak keruh"], [7, "Warna insang merah tua atau coklat kemerahan, cemerlang dengan sedikit sekali lendir transparan"], [5, "Warna insang abu-abu atau coklat abu-abu dengan lendir keruh"]] },
+        { group: "Kenampakan", name: "Lendir permukaan badan", options: [[9, "Lapisan lendir jernih, transparan, mengkilap cerah"], [7, "Lapisan lendir mulai agak keruh"], [5, "Lapisan lendir tebal untuk ikan air laut, dan berubah warna"]] },
+        { group: "Daging", name: "Sayatan dan jaringan", options: [[9, "Sayatan daging sangat cemerlang, spesifik jenis, jaringan daging sangat kuat"], [7, "Sayatan daging sedikit kurang cemerlang, jaringan daging kuat"], [5, "Sayatan daging mulai pudar, jaringan daging kurang kuat"]] },
+        { group: "Bau", name: "Aroma", options: [[9, "Sangat segar, spesifik jenis kuat"], [7, "Segar, spesifik jenis kurang"], [5, "Netral, bau asam"]] },
+        { group: "Tekstur", name: "Kepadatan", options: [[9, "Padat, kompak"], [7, "Padat, kurang kompak"], [5, "Kurang padat, tidak kompak"]] }
+      ],
+      "Ikan Beku": [
+        { group: "Dalam keadaan beku", name: "Kenampakan frozen block", options: [[9, "Rata, bening, seluruh permukaan dilapisi es"], [7, "Tidak rata, bening, permukaan tidak dilapisi es kurang lebih 30%"], [5, "Tidak rata, permukaan tidak dilapisi es kurang lebih 50%"]] },
+        { group: "Dalam keadaan beku", name: "Pengeringan dehidrasi", options: [[9, "Tidak ada pengeringan pada permukaan produk"], [7, "Pengeringan pada permukaan produk kurang lebih 30%"], [5, "Pengeringan pada permukaan produk kurang lebih 50%"]] },
+        { group: "Dalam keadaan beku", name: "Perubahan warna diskolorasi", options: [[9, "Belum mengalami perubahan warna pada permukaan produk"], [7, "Perubahan warna pada permukaan produk kurang lebih 30%"], [5, "Perubahan warna pada permukaan produk kurang lebih 50%"]] },
+        { group: "Sesudah pelelehan", name: "Kenampakan", options: [[9, "Sangat cemerlang spesifik jenis"], [7, "Cemerlang"], [5, "Mulai kusam"]] },
+        { group: "Sesudah pelelehan", name: "Bau", options: [[9, "Segar, spesifik jenis"], [7, "Segar mengarah ke netral"], [5, "Mulai tercium bau amonia"]] },
+        { group: "Sesudah pelelehan", name: "Daging", options: [[9, "Sayatan daging sangat cemerlang"], [7, "Sayatan daging cemerlang"], [5, "Sayatan daging mulai kusam"]] },
+        { group: "Sesudah pelelehan", name: "Tekstur", options: [[9, "Kompak, sangat elastis"], [7, "Kompak, elastis"], [5, "Mulai lunak"]] }
+      ],
+      "Ikan Asin Kering": [
+        { group: "Kenampakan", name: "Visual", options: [[9, "Bersih, sangat cerah spesifik jenis"], [7, "Bersih, cerah spesifik jenis"], [5, "Kusam"]] },
+        { group: "Bau", name: "Aroma", options: [[9, "Spesifik jenis kuat"], [7, "Spesifik jenis kurang kuat"], [5, "Tengik, apak"]] },
+        { group: "Rasa", name: "Rasa asin", options: [[9, "Asin, spesifik jenis"], [7, "Asin, spesifik jenis kurang"], [5, "Asin, ada rasa tambahan"]] },
+        { group: "Tekstur", name: "Kekeringan", options: [[9, "Padat, kering"], [7, "Padat, kurang kering"], [5, "Kurang padat, mulai rapuh"]] },
+        { group: "Jamur", name: "Keberadaan jamur", options: [[9, "Tidak ada"], [1, "Ada"]] }
+      ],
+      "Tuna Loin Segar": [
+        { group: "Kenampakan", name: "Potongan loin", options: [[9, "Daging merah cerah, serat merekat kuat, potongan rapi, tidak terikut tulang/kulit, tidak ada daging merah"], [7, "Daging merah cerah, serat merekat kuat, potongan kurang rapi, sedikit terikut tulang/kulit, tidak ada daging merah"], [5, "Daging merah cerah, serat merekat kuat, potongan tidak rapi, sedikit terikut tulang/kulit, tidak ada daging merah"], [3, "Daging merah kusam, serat mulai memisah, sedikit daging merah, potongan tidak rapi, sedikit terikut tulang/kulit"], [1, "Daging merah kusam, serat memisah, banyak daging merah, potongan tidak rapi, tulang/kulit cukup banyak"]] },
+        { group: "Bau", name: "Aroma", options: [[9, "Sangat segar, spesifik jenis"], [7, "Segar, spesifik jenis"], [5, "Kurang segar, ada sedikit bau tambahan"], [3, "Bau busuk mulai jelas"], [1, "Bau busuk sangat tajam"]] },
+        { group: "Daging/tekstur", name: "Elastisitas dan kepadatan", options: [[9, "Elastis, padat dan kompak"], [7, "Elastis, padat, kurang kompak"], [5, "Elastis, kurang padat, dan kurang kompak"], [3, "Kurang elastis, kurang padat dan kurang kompak"], [1, "Tidak elastis, sangat lunak"]] }
+      ],
+      "Teripang Kering": [
+        { group: "Kenampakan", name: "Teripang yang dibelah", options: [[9, "Bekas belahan tertutup baik, serat-serat dalam utuh, bersih dan kulit luar rapi"], [7, "Bekas belahan tertutup baik, serat-serat dalam kurang utuh, bersih dan kulit luar rapi"], [5, "Bekas belahan sedikit terbuka, serat-serat dalam kurang utuh, kurang bersih dan kulit luar kurang rapi"], [3, "Bekas belahan terbuka lebar, serat-serat dalam kurang utuh, kotor dan kulit luar tidak rapi"], [1, "Bekas belahan terbuka lebar, serat-serat dalam tidak utuh, sangat kotor dan kulit luar tidak rapi"]] },
+        { group: "Kenampakan", name: "Teripang utuh", options: [[9, "Utuh, bersih, rapi"], [7, "Utuh, bersih, kurang rapi"], [5, "Utuh, bersih, tidak rapi"], [3, "Utuh, kurang bersih, tidak rapi"], [1, "Tidak utuh, kurang bersih, tidak rapi"]] },
+        { group: "Bau", name: "Teripang asap", options: [[9, "Sangat spesifik teripang asap"], [7, "Spesifik teripang asap"], [5, "Kurang spesifik teripang asap"], [3, "Sedikit apek"], [1, "Apek"]] },
+        { group: "Bau", name: "Teripang tanpa asap", options: [[9, "Sangat spesifik teripang"], [7, "Spesifik teripang"], [5, "Kurang spesifik teripang"], [3, "Sedikit apek"], [1, "Apek"]] },
+        { group: "Tekstur", name: "Teripang yang dibelah", options: [[9, "Keras, padat, kompak, dan liat"], [7, "Keras, padat, sedikit kompak dan liat"], [5, "Kurang keras, padat, kurang kompak"], [3, "Agak lembek dan kurang kompak"], [1, "Lembek dan tidak kompak"]] },
+        { group: "Tekstur", name: "Teripang utuh", options: [[9, "Sangat keras dan padat"], [7, "Keras dan padat"], [5, "Kurang keras dan padat"], [3, "Kurang keras dan kurang padat"], [1, "Kurang keras dan mudah patah"]] },
+        { group: "Jamur", name: "Keberadaan jamur", options: [[9, "Tidak ada"], [1, "Ada"]] }
+      ],
+      "Rumput Laut Kering": [
+        { group: "Kenampakan", name: "Kebersihan dan warna", options: [[9, "Bersih, warna cerah spesifik jenis"], [7, "Sedikit kurang bersih, warna kurang cerah spesifik jenis"], [5, "Kurang bersih, warna agak kusam spesifik jenis"], [3, "Kotor, warna spesifik jenis, kusam"], [1, "Kotor, warna spesifik jenis, sangat kusam"]] },
+        { group: "Tekstur", name: "Kekeringan", options: [[9, "Kering merata, liat tidak mudah dipatahkan"], [7, "Kering kurang merata, liat tidak mudah dipatahkan"], [5, "Lembap, liat agak mudah dipatahkan"], [3, "Mudah dipatahkan"], [1, "Mudah sekali dipatahkan"]] }
+      ],
+      "Gurita Segar": [
+        { group: "Kenampakan", name: "Tentakel dan kulit", options: [[9, "Tentakel utuh, warna putih keabuan dan cemerlang, bersih, tidak ada bercak hitam, kulit tidak retak, tidak berlendir"], [7, "Tentakel utuh, warna putih keabuan dan cemerlang, bersih, tidak ada bercak hitam, kulit tidak retak, sedikit berlendir"], [5, "Tentakel utuh, warna putih keabuan dan cemerlang, bersih, tidak ada bercak hitam, kulit sedikit retak, berlendir"], [3, "Tentakel utuh, warna kemerahan dan sangat kusam, tidak bersih, bercak hitam, kulit banyak retak, banyak berlendir"], [1, "Tentakel utuh, warna merah, kotor, banyak bercak hitam, kulit banyak retak, banyak lendir"]] },
+        { group: "Bau", name: "Aroma", options: [[9, "Segar, spesifik jenis"], [7, "Segar"], [5, "Netral"], [3, "Bau sedikit busuk"], [1, "Bau busuk"]] },
+        { group: "Tekstur", name: "Kompak dan elastis", options: [[9, "Kompak, elastis, liat"], [7, "Cukup elastis, agak kompak, liat"], [5, "Kurang elastis, kurang kompak"], [3, "Tidak elastis, tidak kompak"], [1, "Lunak, berair"]] }
+      ],
+      "Sirip Hiu Kering Tanpa Kulit": [
+        { group: "Kenampakan", name: "Permukaan dan warna", options: [[9, "Permukaan bersih dari kulit luar, cerah dan bersih, warna putih kekuningan"], [7, "Permukaan bersih dari kulit luar, cerah dan bersih, warna kekuning-kuningan agak kusam"], [5, "Permukaan masih ada kulit luar menempel, warna coklat tua atau hitam"]] },
+        { group: "Bau", name: "Aroma", options: [[9, "Segar spesifik jenis tanpa bau tambahan"], [7, "Segar berkurang tanpa bau tambahan"], [5, "Bau amonia"]] },
+        { group: "Tekstur", name: "Keliatan dan kekeringan", options: [[9, "Liat, tidak mudah patah, kering"], [7, "Liat, tidak mudah patah, kurang kering"], [5, "Liat, tidak mudah patah, lembab"]] }
+      ],
+      "Ubur-ubur Asin": [
+        { group: "Kenampakan", name: "Warna dan kebersihan", options: [[9, "Cerah, coklat kekuningan, bersih, terang"], [7, "Cerah, coklat muda, bersih"], [5, "Coklat muda"], [3, "Coklat muda, kusam"], [1, "Coklat tua"]] },
+        { group: "Bau", name: "Aroma", options: [[9, "Spesifik ubur-ubur asin"], [7, "Kurang spesifik ubur-ubur asin"], [5, "Netral"], [3, "Agak apak"], [1, "Apak, busuk"]] },
+        { group: "Tekstur", name: "Elastisitas", options: [[9, "Sangat elastis"], [7, "Elastis"], [5, "Tidak elastis"], [3, "Agak rapuh"], [1, "Rapuh"]] }
+      ],
+      "Gurita Mentah Beku": [
+        { group: "Dalam keadaan beku", name: "Lapisan es", options: [[9, "Rata, bening, seluruh permukaan dilapisi es"], [7, "Tidak rata, bening, bagian permukaan produk yang tidak dilapisi es kurang lebih 30%"], [5, "Tidak rata, bagian permukaan yang tidak dilapisi es kurang dari 50%"]] },
+        { group: "Dalam keadaan beku", name: "Pengeringan (dehidrasi)", options: [[9, "Tidak ada pengeringan pada permukaan produk"], [7, "Pengeringan pada permukaan produk kurang lebih 30%"], [5, "Pengeringan pada permukaan produk kurang dari 50%"]] },
+        { group: "Dalam keadaan beku", name: "Perubahan warna (diskolorasi)", options: [[9, "Belum mengalami perubahan warna pada permukaan produk"], [7, "Perubahan warna pada permukaan produk kurang lebih 30%"], [5, "Perubahan warna pada permukaan produk kurang dari 50%"]] },
+        { group: "Sesudah dilelehkan (thawing)", name: "Kenampakan", options: [[9, "Mulut tentakel (mulut hisap) terbuka dan menonjol, warna spesifik jenis, cemerlang"], [7, "Mulut tentakel terbuka dan rata, warna spesifik jenis, kurang cemerlang"], [5, "Mulut tentakel rata warna spesifik berubah menjadi merah muda (pink)"]] },
+        { group: "Sesudah dilelehkan (thawing)", name: "Bau", options: [[9, "Bau sangat segar spesifik produk"], [7, "Bau segar spesifik produk"], [5, "Mulai tercium bau busuk"]] },
+        { group: "Sesudah dilelehkan (thawing)", name: "Tekstur", options: [[9, "Elastis dan padat"], [7, "Kurang elastis dan kurang padat"], [5, "Tidak elastis dan agak lunak"]] }
+      ]
+    };
+
+    const testGuidance = {
+      "Laboratorium": "Contoh disajikan dalam bilik pencicipan atau meja bersekat, dilengkapi air minum sebagai penetral rasa, biji kopi sebagai penetral aroma bila sesuai, tisu, dan peralatan terkait.",
+      "Lapang": "Contoh disajikan dalam wadah berwarna netral, dilengkapi tisu dan peralatan lain sesuai jenis contoh."
+    };
+
+    let db = loadDb();
+    let editingSampleCode = null;
+    let editingTestId = null;
+    let editingAssessorId = null;
+    let editingAccountKey = null;
+    let reportCalculated = false;
+    let finalReportCalculated = false;
+
+    const sampleForm = document.getElementById("sampleForm");
+    const testForm = document.getElementById("testForm");
+    const sampleTypeSelect = sampleForm.elements.sampleType;
+    const testSampleSelect = testForm.elements.sampleCode;
+    const testPanelistSelect = testForm.elements.panelistId;
+    const testAssessorFilter = document.getElementById("testAssessorFilter");
+    const testSearchInput = document.getElementById("testSearch");
+    const testDateStartInput = document.getElementById("testDateStart");
+    const testDateEndInput = document.getElementById("testDateEnd");
+    const assessorForm = document.getElementById("assessorForm");
+    const assessorNameInput = document.getElementById("assessorName");
+    const assessorNipInput = document.getElementById("assessorNip");
+    const assessorRows = document.getElementById("assessorRows");
+    const reportSample = document.getElementById("reportSample");
+    const finalReportSample = document.getElementById("finalReportSample");
+    const qualityOfficerAssessor = document.getElementById("qualityOfficerAssessor");
+    const qualityOfficerInput = document.getElementById("qualityOfficer");
+    const qualityOfficerNipInput = document.getElementById("qualityOfficerNip");
+    const finalQualityOfficerAssessor = document.getElementById("finalQualityOfficerAssessor");
+    const finalQualityOfficerInput = document.getElementById("finalQualityOfficer");
+    const finalQualityOfficerNipInput = document.getElementById("finalQualityOfficerNip");
+    const accountForm = document.getElementById("accountForm");
+    const accountRows = document.getElementById("accountRows");
+    const PAGE_SIZES = [10, 20, 30, 50, 100];
+    const MIN_ASSESSOR_COUNT = 2;
+    const paginationState = {
+      samples: { page: 1, size: 10 },
+      matrix: { page: 1, size: 10 },
+      results: { page: 1, size: 10 },
+      reportResults: { page: 1, size: 10 }
+    };
+
+    function loadDb() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        return {
+          samples: Array.isArray(parsed.samples) ? parsed.samples : [],
+          tests: Array.isArray(parsed.tests) ? parsed.tests : [],
+          assessors: Array.isArray(parsed.assessors) ? parsed.assessors : [],
+          settings: parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {
+            qualityOfficer: "",
+            qualityOfficerNip: "",
+            qualityOfficerAssessorId: "",
+            finalQualityOfficer: "",
+            finalQualityOfficerNip: "",
+            finalQualityOfficerAssessorId: ""
+          }
+        };
+      } catch {
+        return { samples: [], tests: [], assessors: [], settings: { qualityOfficer: "", qualityOfficerNip: "", qualityOfficerAssessorId: "", finalQualityOfficer: "", finalQualityOfficerNip: "", finalQualityOfficerAssessorId: "" } };
+      }
+    }
+
+    function saveDb(render = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      if (render) renderAll();
+    }
+
+    function getRegisteredUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(USER_STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRegisteredUsers(users) {
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(users));
+      renderRegisteredAccounts();
+    }
+
+    function loadSettings() {
+      if (!db.settings) {
+        db.settings = {
+          qualityOfficer: "",
+          qualityOfficerNip: "",
+          qualityOfficerAssessorId: "",
+          finalQualityOfficer: "",
+          finalQualityOfficerNip: "",
+          finalQualityOfficerAssessorId: ""
+        };
+      }
+      if (db.settings.qualityOfficerAssessorId === undefined) db.settings.qualityOfficerAssessorId = "";
+      if (db.settings.finalQualityOfficerAssessorId === undefined) db.settings.finalQualityOfficerAssessorId = "";
+      if (qualityOfficerAssessor) qualityOfficerAssessor.value = db.settings.qualityOfficerAssessorId || "";
+      if (qualityOfficerInput) qualityOfficerInput.value = db.settings.qualityOfficer || "";
+      if (qualityOfficerNipInput) qualityOfficerNipInput.value = db.settings.qualityOfficerNip || "";
+      if (finalQualityOfficerAssessor) finalQualityOfficerAssessor.value = db.settings.finalQualityOfficerAssessorId || "";
+      if (finalQualityOfficerInput) finalQualityOfficerInput.value = db.settings.finalQualityOfficer || "";
+      if (finalQualityOfficerNipInput) finalQualityOfficerNipInput.value = db.settings.finalQualityOfficerNip || "";
+    }
+
+    function fillSelectOptions() {
+      sampleTypeSelect.innerHTML = Object.keys(rubrics).map(type => `<option>${type}</option>`).join("");
+    }
+
+    function setDefaultDates() {
+      sampleForm.elements.date.value = today();
+      testForm.elements.date.value = today();
+    }
+
+    function formData(form) {
+      return Object.fromEntries(new FormData(form).entries());
+    }
+
+    function assessorById(id) {
+      return db.assessors.find(assessor => assessor.id === id);
+    }
+
+    function sampleByCode(code) {
+      return db.samples.find(sample => sample.code === code);
+    }
+
+    function testsForSample(code) {
+      return db.tests.filter(test => test.sampleCode === code);
+    }
+
+    function assessorCountForSample(code) {
+      return new Set(testsForSample(code).map(test => test.panelistId || test.panelist).filter(Boolean)).size;
+    }
+
+    function samplesNeedingTesting() {
+      return db.samples.map(sample => ({
+        sample,
+        assessorCount: assessorCountForSample(sample.code)
+      })).filter(item => item.assessorCount < MIN_ASSESSOR_COUNT);
+    }
+
+    function rubricForSample(code) {
+      const sample = sampleByCode(code);
+      return rubrics[sample?.sampleType] || [];
+    }
+
+    function scoreValues(test) {
+      return Object.values(test.scores || {}).map(Number).filter(Number.isFinite);
+    }
+
+    function numberValue(value, fallback = 0) {
+      const parsed = Number(String(value ?? "").replace(",", "."));
+      return Number.isFinite(parsed) ? parsed : fallback;
+    }
+
+    function testAverage(test) {
+      const values = scoreValues(test);
+      return values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0;
+    }
+
+    function samplePanelistMeans(code) {
+      return testsForSample(code).map(testAverage).filter(Number.isFinite);
+    }
+
+    function mean(values) {
+      return values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0;
+    }
+
+    function sd(values) {
+      if (values.length < 2) return 0;
+      const avg = mean(values);
+      const variance = values.reduce((sum, value) => sum + Math.pow(value - avg, 2), 0) / (values.length - 1);
+      return Math.sqrt(variance);
+    }
+
+    function statsForSample(code) {
+      const sample = sampleByCode(code);
+      const values = samplePanelistMeans(code);
+      const avg = mean(values);
+      const deviation = sd(values);
+      const standard = numberValue(sample?.qualityStandard, 7);
+      const n = values.length;
+      const tHitung = n > 1 && deviation > 0 ? (avg - standard) / (deviation / Math.sqrt(n)) : null;
+      const range = values.length ? `${Math.min(...values).toFixed(2)} - ${Math.max(...values).toFixed(2)}` : "-";
+      const df = n - 1;
+      const critical = tCriticalOneTail005(df);
+      const tDecision = tHitung === null || critical === null ? "Data belum cukup untuk uji t" : (tHitung < -critical ? "Tolak H0: rata-rata lebih kecil dari standar mutu" : "Gagal menolak H0: memenuhi standar mutu");
+      const sdOk = deviation < 1;
+      const pass = n > 1 && avg + 0.000001 >= standard && sdOk && !(tHitung !== null && critical !== null && tHitung < -critical);
+      return { values, avg, deviation, standard, n, tHitung, df, critical, range, sdOk, pass, tDecision };
+    }
+
+    function displayParameterName(criterion) {
+      const text = `${criterion.group || ""} ${criterion.name || ""}`.toLowerCase();
+      if (text.includes("kenampakan")) return "Kenampakan";
+      if (text.includes("daging")) return "Daging";
+      if (text.includes("bau") || text.includes("aroma")) return "Bau";
+      if (text.includes("tekstur") || text.includes("tektur") || text.includes("textur")) return "Textur";
+      if (text.includes("rasa")) return "Rasa";
+      if (text.includes("jamur")) return "Jamur";
+      if (text.includes("pengeringan")) return "Pengeringan";
+      if (text.includes("perubahan warna") || text.includes("diskolorasi")) return "Perubahan Warna";
+      return String(criterion.group || criterion.name || "").trim();
+    }
+
+    function parameterSummaryForSample(code) {
+      const sample = sampleByCode(code);
+      const rubric = rubrics[sample?.sampleType] || [];
+      const tests = testsForSample(code);
+      const standard = numberValue(sample?.qualityStandard, 7);
+      const groups = [];
+      const order = ["Kenampakan", "Daging", "Bau", "Textur", "Rasa", "Jamur", "Pengeringan", "Perubahan Warna"];
+
+      rubric.forEach((criterion, index) => {
+        const key = displayParameterName(criterion);
+        let group = groups.find(item => item.name === key);
+        if (!group) {
+          group = { name: key, indexes: [] };
+          groups.push(group);
+        }
+        group.indexes.push(index);
+      });
+
+      return groups.map(group => {
+        const assessorScores = tests.map(test => {
+          const values = group.indexes.map(index => Number(test.scores?.[`c${index}`])).filter(Number.isFinite);
+          return values.length ? mean(values) : null;
+        }).filter(value => value !== null);
+        const avg = mean(assessorScores);
+        const deviation = sd(assessorScores);
+        const range = assessorScores.length ? `${Math.min(...assessorScores).toFixed(0)} - ${Math.max(...assessorScores).toFixed(0)}` : "-";
+        const pass = assessorScores.length > 0 && avg + 0.000001 >= standard;
+        return {
+          parameter: group.name,
+          assessors: assessorScores.length,
+          avg,
+          deviation,
+          range,
+          conclusion: pass ? "Memenuhi" : "Tidak Memenuhi"
+        };
+      }).sort((a, b) => {
+        const indexA = order.indexOf(a.parameter);
+        const indexB = order.indexOf(b.parameter);
+        return (indexA === -1 ? 99 : indexA) - (indexB === -1 ? 99 : indexB);
+      });
+    }
+
+    function tCriticalOneTail005(df) {
+      const table = {
+        1: 6.314, 2: 2.920, 3: 2.353, 4: 2.132, 5: 2.015, 6: 1.943, 7: 1.895, 8: 1.860, 9: 1.833, 10: 1.812,
+        11: 1.796, 12: 1.782, 13: 1.771, 14: 1.761, 15: 1.753, 16: 1.746, 17: 1.740, 18: 1.734, 19: 1.729, 20: 1.725,
+        21: 1.721, 22: 1.717, 23: 1.714, 24: 1.711, 25: 1.708, 26: 1.706, 27: 1.703, 28: 1.701, 29: 1.699, 30: 1.697
+      };
+      if (df < 1) return null;
+      if (df <= 30) return table[df];
+      if (df <= 40) return 1.684;
+      if (df <= 60) return 1.671;
+      if (df <= 120) return 1.658;
+      return 1.645;
+    }
+
+    function fmt(value, digits = 2) {
+      return Number.isFinite(value) ? value.toFixed(digits) : "-";
+    }
+
+    function fmtId(value, digits = 2) {
+      return Number.isFinite(value) ? value.toFixed(digits).replace(".", ",") : "-";
+    }
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[char]));
+    }
+
+    function jsArg(value) {
+      return JSON.stringify(String(value ?? "")).replace(/</g, "\\u003c");
+    }
+
+    function paginatedItems(key, items) {
+      const state = paginationState[key];
+      const totalPages = Math.max(1, Math.ceil(items.length / state.size));
+      state.page = Math.min(Math.max(1, state.page), totalPages);
+      const start = (state.page - 1) * state.size;
+      return items.slice(start, start + state.size);
+    }
+
+    function renderPagination(key, total) {
+      const container = document.getElementById(`${key}Pagination`);
+      if (!container) return;
+      if (!total) {
+        container.innerHTML = "";
+        return;
+      }
+      const state = paginationState[key];
+      const totalPages = Math.max(1, Math.ceil(total / state.size));
+      state.page = Math.min(Math.max(1, state.page), totalPages);
+      const start = (state.page - 1) * state.size + 1;
+      const end = Math.min(total, state.page * state.size);
+      const options = PAGE_SIZES.map(size => `<option value="${size}" ${size === state.size ? "selected" : ""}>${size}</option>`).join("");
+      container.innerHTML = `<div class="pagination" data-pagination-key="${esc(key)}">
+        <label>Page Size:
+          <select data-pagination-size="${esc(key)}">${options}</select>
+        </label>
+        <span>${start} to ${end} of ${total}</span>
+        <span class="pagination-pages">
+          <button class="pagination-button" type="button" data-pagination-page="1" ${state.page <= 1 ? "disabled" : ""} title="Halaman pertama">|&lt;</button>
+          <button class="pagination-button" type="button" data-pagination-page="${state.page - 1}" ${state.page <= 1 ? "disabled" : ""} title="Halaman sebelumnya">&lt;</button>
+          <strong>Page ${state.page} of ${totalPages}</strong>
+          <button class="pagination-button" type="button" data-pagination-page="${state.page + 1}" ${state.page >= totalPages ? "disabled" : ""} title="Halaman berikutnya">&gt;</button>
+          <button class="pagination-button" type="button" data-pagination-page="${totalPages}" ${state.page >= totalPages ? "disabled" : ""} title="Halaman terakhir">&gt;|</button>
+        </span>
+      </div>`;
+    }
+
+    function renderPaginatedTable(key) {
+      if (key === "samples") renderSamples();
+      if (key === "matrix") renderMatrix();
+      if (key === "results") renderResults();
+      if (key === "reportResults") renderReportResults();
+    }
+
+    window.setTablePage = function(key, page) {
+      if (!paginationState[key]) return;
+      paginationState[key].page = Number(page) || 1;
+      renderPaginatedTable(key);
+    };
+
+    window.setTablePageSize = function(key, size) {
+      if (!paginationState[key]) return;
+      paginationState[key].size = Number(size) || 10;
+      paginationState[key].page = 1;
+      renderPaginatedTable(key);
+    };
+
+    document.addEventListener("change", event => {
+      const select = event.target.closest?.("[data-pagination-size]");
+      if (!select) return;
+      setTablePageSize(select.dataset.paginationSize, select.value);
+    });
+
+    document.addEventListener("click", event => {
+      const button = event.target.closest?.("[data-pagination-page]");
+      if (!button || button.disabled) return;
+      const pagination = button.closest("[data-pagination-key]");
+      if (!pagination) return;
+      setTablePage(pagination.dataset.paginationKey, button.dataset.paginationPage);
+    });
+
+    function excelCell(value) {
+      return esc(value ?? "");
+    }
+
+    function buildSamplesExcelHtml() {
+      const rows = db.samples.map(sample => {
+        return `<tr>
+          <td>${excelCell(sample.code)}</td>
+          <td>${excelCell(sample.commodity)}</td>
+          <td>${excelCell(sample.applicant)}</td>
+          <td>${excelCell(sample.sampleType)}</td>
+          <td>${excelCell(sample.container)}</td>
+          <td>${excelCell(sample.condition)}</td>
+          <td>${excelCell(sample.location)}</td>
+          <td>${excelCell(sample.date)}</td>
+          <td>${excelCell(sample.roomTemp)}</td>
+          <td>${excelCell(sample.sampleTemp)}</td>
+          <td>${excelCell(sample.sampleCount)}</td>
+          <td>${fmtId(numberValue(sample.qualityStandard, 7), 1)}</td>
+          <td>${excelCell(sample.notes)}</td>
+        </tr>`;
+      }).join("");
+
+      return `<!doctype html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <style>body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px;font-size:12px}th{background:#d9eaf7;font-weight:bold}</style>
+      </head>
+      <body>
+        <h1>Data Sampel</h1>
+        <table>
+          <thead><tr><th>Kode Sampel</th><th>Nama Komoditi</th><th>Nama Pemohon</th><th>Jenis Sampel</th><th>Wadah</th><th>Kondisi Sampel</th><th>Lokasi</th><th>Tanggal</th><th>Suhu Ruangan</th><th>Suhu Sampel</th><th>Jumlah Sampel</th><th>Standar Mutu</th><th>Catatan</th></tr></thead>
+          <tbody>${rows || `<tr><td colspan="13">Belum ada data sampel.</td></tr>`}</tbody>
+        </table>
+      </body>
+      </html>`;
+    }
+
+    function normalizeImportHeader(value) {
+      return String(value || "").toLowerCase().replace(/\s+/g, " ").trim();
+    }
+
+    function cellText(cell) {
+      return String(cell?.textContent || "").replace(/\u00a0/g, " ").trim();
+    }
+
+    function mapSampleImportRow(headers, cells) {
+      const aliases = {
+        code: ["kode sampel", "kode"],
+        commodity: ["nama komoditi", "komoditi", "produk/komoditi", "produk yang diuji"],
+        applicant: ["nama pemohon", "pemohon", "nama pemohon / perusahaan"],
+        sampleType: ["jenis sampel", "jenis"],
+        container: ["wadah"],
+        condition: ["kondisi sampel", "kondisi"],
+        location: ["lokasi", "lokasi pengambilan data"],
+        date: ["tanggal", "tanggal pengujian"],
+        roomTemp: ["suhu ruangan", "suhu ruangan (c)", "suhu ruangan (°c)"],
+        sampleTemp: ["suhu sampel", "suhu sampel (c)", "suhu sampel (°c)"],
+        sampleCount: ["jumlah sampel"],
+        qualityStandard: ["standar mutu", "standar mutu minimum"],
+        notes: ["catatan", "persiapan"]
+      };
+      const sample = {};
+      Object.entries(aliases).forEach(([field, names]) => {
+        const index = headers.findIndex(header => names.includes(header));
+        sample[field] = index >= 0 ? cellText(cells[index]) : "";
+      });
+      sample.code = sample.code.trim();
+      return sample.code ? sample : null;
+    }
+
+    function parseSampleExcelText(text) {
+      const parsed = new DOMParser().parseFromString(text, "text/html");
+      const tables = Array.from(parsed.querySelectorAll("table"));
+      for (const table of tables) {
+        const headerCells = Array.from(table.querySelectorAll("thead th"));
+        const headers = headerCells.map(cell => normalizeImportHeader(cellText(cell)));
+        if (!headers.includes("kode sampel")) continue;
+        return Array.from(table.querySelectorAll("tbody tr"))
+          .map(row => mapSampleImportRow(headers, Array.from(row.children)))
+          .filter(Boolean);
+      }
+      const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      if (!lines.length) return [];
+      const delimiter = lines[0].includes(";") ? ";" : ",";
+      const headers = lines[0].split(delimiter).map(normalizeImportHeader);
+      if (!headers.includes("kode sampel")) return [];
+      return lines.slice(1).map(line => mapSampleImportRow(headers, line.split(delimiter).map(value => ({ textContent: value })))).filter(Boolean);
+    }
+
+    function mergeImportedSamples(importedSamples) {
+      const requiredDefaults = {
+        commodity: "",
+        applicant: "",
+        sampleType: Object.keys(rubrics)[0] || "",
+        container: "",
+        condition: "Segar",
+        location: "Laboratorium",
+        date: today(),
+        roomTemp: "",
+        sampleTemp: "",
+        sampleCount: "1",
+        qualityStandard: "7",
+        notes: ""
+      };
+      let added = 0;
+      let skipped = 0;
+      importedSamples.forEach(sample => {
+        const normalized = { ...requiredDefaults, ...sample, code: sample.code.trim() };
+        const existingIndex = db.samples.findIndex(item => item.code === normalized.code);
+        if (existingIndex >= 0) {
+          skipped += 1;
+        } else {
+          db.samples.push(normalized);
+          added += 1;
+        }
+      });
+      saveDb();
+      return { added, skipped };
+    }
+
+    function buildSampleListExcelHtml() {
+      const rows = db.samples.map(sample => {
+        const stats = statsForSample(sample.code);
+        return `<tr>
+          <td>${excelCell(sample.code)}</td>
+          <td>${excelCell(sample.commodity)}</td>
+          <td>${excelCell(sample.applicant)}</td>
+          <td>${excelCell(sample.sampleType)}</td>
+          <td>${excelCell(sample.condition)}</td>
+          <td>${excelCell(sample.location)}</td>
+          <td>${excelCell(sample.date)}</td>
+          <td>${excelCell(sample.roomTemp)}</td>
+          <td>${excelCell(sample.sampleTemp)}</td>
+          <td>${excelCell(sample.sampleCount)}</td>
+          <td>${fmtId(numberValue(sample.qualityStandard, 7), 1)}</td>
+          <td>${stats.n}</td>
+          <td>${fmtId(stats.avg)}</td>
+          <td>${excelCell(stats.pass ? "Memenuhi" : "Tidak Memenuhi")}</td>
+          <td>${excelCell(sample.notes)}</td>
+        </tr>`;
+      }).join("");
+
+      return `<!doctype html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <style>body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px;font-size:12px}th{background:#d9eaf7;font-weight:bold}</style>
+      </head>
+      <body>
+        <h1>Daftar Sampel</h1>
+        <table>
+          <thead><tr><th>Kode Sampel</th><th>Komoditi</th><th>Pemohon</th><th>Jenis Sampel</th><th>Kondisi</th><th>Lokasi</th><th>Tanggal</th><th>Suhu Ruangan</th><th>Suhu Sampel</th><th>Jumlah Sampel</th><th>Standar Mutu</th><th>Jumlah Panelis</th><th>Rerata</th><th>Kesimpulan</th><th>Catatan</th></tr></thead>
+          <tbody>${rows || `<tr><td colspan="15">Belum ada data sampel.</td></tr>`}</tbody>
+        </table>
+      </body>
+      </html>`;
+    }
+
+    function buildResultsExcelHtml() {
+      const rows = db.samples.filter(s => testsForSample(s.code).length > 0).map(sample => {
+        const stats = statsForSample(sample.code);
+        const panelRows = testsForSample(sample.code).map(test => {
+          const rubric = rubrics[sample?.sampleType] || [];
+          const parameterValues = rubric.map((criterion, index) => `${criterion.group} - ${criterion.name}: ${test.scores?.[`c${index}`] ?? "-"}`).join("; ");
+          return `<tr>
+            <td>${excelCell(sample.code)}</td>
+            <td>${excelCell(sample.commodity)}</td>
+            <td>${excelCell(test.panelist)}</td>
+            <td>${excelCell(parameterValues)}</td>
+            <td>${fmtId(testAverage(test))}</td>
+          </tr>`;
+        }).join("");
+        return `<tr>
+          <td>${excelCell(sample.code)}</td>
+          <td>${excelCell(sample.commodity)}</td>
+          <td>${stats.n}</td>
+          <td>${fmtId(stats.avg)}</td>
+          <td>${excelCell(stats.pass ? "Memenuhi" : "Tidak Memenuhi")}</td>
+        </tr>${panelRows}`;
+      }).join("");
+
+      return `<!doctype html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <style>body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px;font-size:12px}th{background:#d9eaf7;font-weight:bold}</style>
+      </head>
+      <body>
+        <h1>Hasil Data Sampel</h1>
+        <table>
+          <thead><tr><th>Kode</th><th>Komoditi</th><th>Jumlah Panelis</th><th>Rerata</th><th>Kesimpulan</th></tr></thead>
+          <tbody>${rows || `<tr><td colspan="5">Belum ada sampel yang diuji.</td></tr>`}</tbody>
+        </table>
+      </body>
+      </html>`;
+    }
+
+    function buildExcelHtml() {
+      const sampleRows = db.samples.map(sample => {
+        const stats = statsForSample(sample.code);
+        return `<tr>
+          <td>${excelCell(sample.code)}</td>
+          <td>${excelCell(sample.commodity)}</td>
+          <td>${excelCell(sample.applicant)}</td>
+          <td>${excelCell(sample.sampleType)}</td>
+          <td>${excelCell(sample.container)}</td>
+          <td>${excelCell(sample.condition)}</td>
+          <td>${excelCell(sample.location)}</td>
+          <td>${excelCell(sample.date)}</td>
+          <td>${excelCell(sample.roomTemp)}</td>
+          <td>${excelCell(sample.sampleTemp)}</td>
+          <td>${excelCell(sample.sampleCount)}</td>
+          <td>${fmtId(numberValue(sample.qualityStandard, 7), 1)}</td>
+          <td>${fmtId(stats.avg)}</td>
+          <td>${fmtId(stats.deviation)}</td>
+          <td>${excelCell(stats.range)}</td>
+          <td>${excelCell(stats.pass ? "Memenuhi" : "Tidak Memenuhi")}</td>
+          <td>${excelCell(sample.notes)}</td>
+        </tr>`;
+      }).join("");
+
+      const testRows = db.tests.map(test => {
+        const sample = sampleByCode(test.sampleCode);
+        const rubric = rubrics[sample?.sampleType] || [];
+        const scores = rubric.map((criterion, index) => `${criterion.group} - ${criterion.name}: ${test.scores?.[`c${index}`] ?? "-"}`).join("; ");
+        return `<tr>
+          <td>${excelCell(test.sampleCode)}</td>
+          <td>${excelCell(sample?.commodity || "")}</td>
+          <td>${excelCell(sample?.sampleType || "")}</td>
+          <td>${excelCell(test.panelist)}</td>
+          <td>${excelCell(test.date)}</td>
+          <td>${excelCell(scores)}</td>
+          <td>${fmtId(testAverage(test))}</td>
+        </tr>`;
+      }).join("");
+
+      const summaryRows = db.samples.flatMap(sample => {
+        return parameterSummaryForSample(sample.code).map(row => `<tr>
+          <td>${excelCell(sample.code)}</td>
+          <td>${excelCell(sample.commodity)}</td>
+          <td>${excelCell(row.parameter)}</td>
+          <td>${row.assessors}</td>
+          <td>${fmtId(row.avg)}</td>
+          <td>${fmtId(row.deviation)}</td>
+          <td>${excelCell(row.range)}</td>
+          <td>${excelCell(row.conclusion)}</td>
+        </tr>`);
+      }).join("");
+
+      return `<!doctype html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <style>
+          body { font-family: Arial, sans-serif; }
+          h2 { margin: 18px 0 8px; }
+          table { border-collapse: collapse; margin-bottom: 20px; width: 100%; }
+          th, td { border: 1px solid #999; padding: 6px; font-size: 12px; vertical-align: top; }
+          th { background: #d9eaf7; font-weight: bold; text-align: center; }
+          .ok { background: #c6efce; color: #008000; }
+        </style>
+      </head>
+      <body>
+        <h1>Database Pengujian Organoleptik</h1>
+        <h2>Data Sampel</h2>
+        <table>
+          <thead><tr>
+            <th>Kode Sampel</th><th>Nama Komoditi</th><th>Nama Pemohon</th><th>Jenis Sampel</th><th>Wadah</th><th>Kondisi Sampel</th><th>Lokasi</th><th>Tanggal</th><th>Suhu Ruangan</th><th>Suhu Sampel</th><th>Jumlah Sampel</th><th>Standar Mutu</th><th>Rerata</th><th>Standar Deviasi</th><th>Rentang Skor</th><th>Kesimpulan</th><th>Catatan</th>
+          </tr></thead>
+          <tbody>${sampleRows || `<tr><td colspan="17">Belum ada data sampel.</td></tr>`}</tbody>
+        </table>
+
+        <h2>Data Pengujian Panelis</h2>
+        <table>
+          <thead><tr>
+            <th>Kode Sampel</th><th>Komoditi</th><th>Jenis Sampel</th><th>Panelis</th><th>Tanggal</th><th>Skor Parameter</th><th>Rerata Panelis</th>
+          </tr></thead>
+          <tbody>${testRows || `<tr><td colspan="7">Belum ada data pengujian.</td></tr>`}</tbody>
+        </table>
+
+        <h2>Ringkasan Hasil Pengujian Sensori</h2>
+        <table>
+          <thead><tr>
+            <th>Kode Sampel</th><th>Komoditi</th><th>Parameter / Atribut</th><th>Jumlah Asesor</th><th>Rerata Skor</th><th>Standar Deviasi</th><th>Rentang Skor</th><th>Kesimpulan Statistik</th>
+          </tr></thead>
+          <tbody>${summaryRows || `<tr><td colspan="8">Belum ada ringkasan hasil.</td></tr>`}</tbody>
+        </table>
+      </body>
+      </html>`;
+    }
+
+    function buildReportResultsExcel() {
+      const rows = db.samples.filter(s => testsForSample(s.code).length > 0).map(sample => {
+        const stats = statsForSample(sample.code);
+        return `<tr>
+          <td>${excelCell(sample.code)}</td>
+          <td>${excelCell(sample.commodity)}</td>
+          <td>${excelCell(sample.applicant)}</td>
+          <td>${fmtId(stats.avg)}</td>
+          <td>${fmtId(stats.deviation)}</td>
+          <td>${excelCell(stats.range)}</td>
+          <td>${excelCell(stats.pass ? 'Memenuhi' : 'Tidak Memenuhi')}</td>
+        </tr>`;
+      }).join('');
+
+      return `<!doctype html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <style>body{font-family:Arial,Helvetica,sans-serif}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px}</style>
+      </head>
+      <body>
+        <h1>Hasil Data Laporan Hasil Uji</h1>
+        <table>
+          <thead><tr><th>Kode Sampel</th><th>Komoditi</th><th>Pemohon</th><th>Rerata</th><th>Standar Deviasi</th><th>Rentang</th><th>Kesimpulan</th></tr></thead>
+          <tbody>${rows || `<tr><td colspan="7">Belum ada laporan hasil uji.</td></tr>`}</tbody>
+        </table>
+      </body>
+      </html>`;
+    }
+
+    function renderSamples() {
+      const rows = document.getElementById("sampleRows");
+      if (!db.samples.length) {
+        rows.innerHTML = `<tr><td colspan="7"><div class="empty">Belum ada sampel. Tambahkan data sampel pertama untuk mulai pengujian.</div></td></tr>`;
+        renderPagination("samples", 0);
+        return;
+      }
+      rows.innerHTML = paginatedItems("samples", db.samples).map(sample => {
+        const stats = statsForSample(sample.code);
+        const badge = stats.n ? `<span class="pill ${stats.pass ? "" : "warn"}">${stats.n} panelis, rerata ${fmt(stats.avg)}</span>` : `<span class="pill warn">Belum diuji</span>`;
+        return `<tr>
+          <td><strong>${esc(sample.code)}</strong><br>${badge}</td>
+          <td>${esc(sample.commodity)}</td>
+          <td>${esc(sample.applicant)}</td>
+          <td>${esc(sample.sampleType)}</td>
+          <td>${esc(sample.condition)}</td>
+          <td>${esc(sample.location)}</td>
+          <td>
+            <div class="actions" style="margin:0">
+              <button class="btn secondary" onclick='editSample(${jsArg(sample.code)})' title="Edit sampel">Edit</button>
+              <button class="btn danger" onclick='deleteSample(${jsArg(sample.code)})' title="Hapus sampel">Hapus</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join("");
+      renderPagination("samples", db.samples.length);
+    }
+
+    function renderSampleSelects() {
+      const options = db.samples.map(sample => `<option value="${esc(sample.code)}">${esc(sample.code)} - ${esc(sample.commodity)}</option>`).join("");
+      testSampleSelect.innerHTML = options;
+      reportSample.innerHTML = options;
+      finalReportSample.innerHTML = options;
+      if (!testSampleSelect.value && db.samples[0]) testSampleSelect.value = db.samples[0].code;
+      renderRubric();
+      renderReport();
+      renderFinalReport();
+    }
+
+    function renderAssessors() {
+      const options = [`<option value="">Pilih panelis / asesor</option>`, ...db.assessors.map(assessor => `<option value="${esc(assessor.id)}">${esc(assessor.name)} (${esc(assessor.nip)})</option>`)];
+      testPanelistSelect.innerHTML = options.join("");
+      if (!testPanelistSelect.value && db.assessors[0]) testPanelistSelect.value = db.assessors[0].id;
+
+      if (testAssessorFilter) {
+        const filterOptions = [`<option value="">Semua panelis / asesor</option>`, ...db.assessors.map(assessor => `<option value="${esc(assessor.id)}">${esc(assessor.name)} (${esc(assessor.nip)})</option>`)];
+        testAssessorFilter.innerHTML = filterOptions.join("");
+        if (!testAssessorFilter.value) testAssessorFilter.value = "";
+      }
+      if (qualityOfficerAssessor) {
+        const options = [`<option value="">Pilih panelis / asesor</option>`, ...db.assessors.map(assessor => `<option value="${esc(assessor.id)}">${esc(assessor.name)} (${esc(assessor.nip)})</option>`)];
+        qualityOfficerAssessor.innerHTML = options.join("");
+        qualityOfficerAssessor.value = db.settings.qualityOfficerAssessorId || "";
+      }
+      if (finalQualityOfficerAssessor) {
+        const options = [`<option value="">Pilih panelis / asesor</option>`, ...db.assessors.map(assessor => `<option value="${esc(assessor.id)}">${esc(assessor.name)} (${esc(assessor.nip)})</option>`)];
+        finalQualityOfficerAssessor.innerHTML = options.join("");
+        finalQualityOfficerAssessor.value = db.settings.finalQualityOfficerAssessorId || "";
+      }
+
+      if (!db.assessors.length) {
+        assessorRows.innerHTML = `<tr><td colspan="3"><div class="empty">Belum ada data panelis/asesor. Tambahkan terlebih dahulu.</div></td></tr>`;
+        return;
+      }
+      assessorRows.innerHTML = db.assessors.map(assessor => `<tr>
+          <td>${esc(assessor.name)}</td>
+          <td>${esc(assessor.nip)}</td>
+          <td>
+            <div class="actions" style="margin:0">
+              <button class="btn secondary" type="button" onclick='editAssessor(${jsArg(assessor.id)})'>Edit</button>
+              <button class="btn danger" type="button" onclick='deleteAssessor(${jsArg(assessor.id)})'>Hapus</button>
+            </div>
+          </td>
+        </tr>`).join("");
+    }
+
+    window.editAssessor = function(id) {
+      const assessor = assessorById(id);
+      if (!assessor) return;
+      editingAssessorId = id;
+      assessorNameInput.value = assessor.name;
+      assessorNipInput.value = assessor.nip;
+      assessorNameInput.focus();
+    }
+
+    window.deleteAssessor = function(id) {
+      if (!confirm('Hapus data panelis/asesor ini?')) return;
+      db.assessors = db.assessors.filter(assessor => assessor.id !== id);
+      saveDb();
+    }
+
+    function resetAssessorForm() {
+      editingAssessorId = null;
+      assessorForm.reset();
+    }
+
+    function accountKey(user) {
+      return `${user.username || ""}::${user.email || ""}`;
+    }
+
+    function resetAccountForm() {
+      editingAccountKey = null;
+      if (accountForm) accountForm.reset();
+      const button = accountForm?.querySelector('button[type="submit"]');
+      if (button) button.textContent = "Simpan Akun";
+    }
+
+    function renderRegisteredAccounts() {
+      if (!accountRows || !isAdmin) return;
+      const users = getRegisteredUsers();
+      if (!users.length) {
+        accountRows.innerHTML = `<tr><td colspan="5"><div class="empty">Belum ada akun register.</div></td></tr>`;
+        return;
+      }
+      accountRows.innerHTML = users.map(user => `<tr>
+        <td>${esc(user.name || "-")}</td>
+        <td>${esc(user.username || "-")}</td>
+        <td>${esc(user.email || "-")}</td>
+        <td>${esc(user.password || "-")}</td>
+        <td>
+          <div class="actions" style="margin:0">
+            <button class="btn secondary" type="button" onclick='editRegisteredAccount(${jsArg(accountKey(user))})'>Edit</button>
+            <button class="btn danger" type="button" onclick='deleteRegisteredAccount(${jsArg(accountKey(user))})'>Hapus</button>
+          </div>
+        </td>
+      </tr>`).join("");
+    }
+
+    function setupAdminAccess() {
+      document.querySelectorAll(".admin-only").forEach(element => {
+        element.classList.toggle("hidden", !isAdmin);
+      });
+    }
+
+    window.editRegisteredAccount = function(key) {
+      if (!isAdmin || !accountForm) return;
+      const user = getRegisteredUsers().find(item => accountKey(item) === key);
+      if (!user) return;
+      editingAccountKey = key;
+      accountForm.elements.name.value = user.name || "";
+      accountForm.elements.username.value = user.username || "";
+      accountForm.elements.email.value = user.email || "";
+      accountForm.elements.password.value = user.password || "";
+      const button = accountForm.querySelector('button[type="submit"]');
+      if (button) button.textContent = "Perbarui Akun";
+      accountForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.deleteRegisteredAccount = function(key) {
+      if (!isAdmin) return;
+      const users = getRegisteredUsers();
+      const user = users.find(item => accountKey(item) === key);
+      if (!user) return;
+      if (!confirm(`Hapus akun ${user.username || user.email}?`)) return;
+      saveRegisteredUsers(users.filter(item => accountKey(item) !== key));
+      if (editingAccountKey === key) resetAccountForm();
+    };
+
+    window.openSampleForEdit = function(code) {
+      const btn = document.querySelector('.nav button[data-view="samples"]');
+      if (btn) {
+        document.querySelectorAll('.nav button').forEach(item => item.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.querySelectorAll('.view').forEach(view => view.classList.add('hidden'));
+      const viewEl = document.getElementById('view-samples');
+      if (viewEl) viewEl.classList.remove('hidden');
+      document.getElementById('pageTitle').textContent = 'Input Data Sampel';
+      document.getElementById('pageLead').textContent = 'Kelola kode sampel, komoditi, pemohon, jenis sampel, wadah, kondisi, lokasi, suhu, dan informasi pengujian sesuai format pelaporan sensori produk perikanan.';
+      editSample(code);
+    }
+
+    function renderRubric() {
+      const wrap = document.getElementById("rubricWrap");
+      const code = testSampleSelect.value;
+      const rubric = rubricForSample(code);
+      if (!code) {
+        wrap.innerHTML = `<div class="empty">Tambahkan sampel terlebih dahulu sebelum mengisi penilaian.</div>`;
+        return;
+      }
+      wrap.innerHTML = rubric.map((criterion, index) => {
+        const key = `c${index}`;
+        const opts = criterion.options.map(([score, text]) => `
+          <label class="option">
+            <span><input type="radio" name="${key}" value="${score}" required> <span class="score-badge">${score}</span></span>
+            <span>${esc(text)}</span>
+          </label>`).join("");
+        return `<div class="criterion">
+          <div class="criterion-head"><span>${esc(criterion.group)} - ${esc(criterion.name)}</span><span>Nilai</span></div>
+          <div class="options">${opts}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderUntestedSamples() {
+      const rows = document.getElementById("untestedSampleRows");
+      if (!rows) return;
+      const items = samplesNeedingTesting();
+      if (!items.length) {
+        rows.innerHTML = `<tr><td colspan="6"><div class="empty">Semua sampel sudah memenuhi standar minimal ${MIN_ASSESSOR_COUNT} asesor/panelis.</div></td></tr>`;
+        return;
+      }
+      rows.innerHTML = items.map(({ sample, assessorCount }) => {
+        const status = assessorCount === 0
+          ? `<span class="pill fail">Belum diuji</span>`
+          : `<span class="pill special">Kurang asesor/panelis</span>`;
+        return `<tr>
+          <td><strong>${esc(sample.code)}</strong></td>
+          <td>${esc(sample.commodity)}</td>
+          <td>${esc(sample.sampleType)}</td>
+          <td>${assessorCount} / ${MIN_ASSESSOR_COUNT}</td>
+          <td>${status}</td>
+          <td><button class="btn good" type="button" onclick='processTestingSample(${jsArg(sample.code)})'>Proses Pengujian</button></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function getFilteredTests() {
+      const keyword = (testSearchInput?.value || "").trim().toLowerCase();
+      const selectedAssessor = testAssessorFilter?.value || "";
+      const startDate = testDateStartInput?.value || "";
+      const endDate = testDateEndInput?.value || "";
+
+      return db.tests.filter(test => {
+        const sample = sampleByCode(test.sampleCode);
+        const rubric = rubrics[sample?.sampleType] || [];
+        const scoreText = rubric.map((criterion, index) => `${criterion.group} - ${criterion.name}: ${test.scores?.[`c${index}`] ?? "-"}`).join(" ");
+        const haystack = [
+          test.sampleCode,
+          sample?.commodity || "",
+          test.panelist,
+          test.date,
+          scoreText
+        ].join(" ").toLowerCase();
+
+        const matchesKeyword = !keyword || haystack.includes(keyword);
+        const matchesAssessor = !selectedAssessor || test.panelistId === selectedAssessor;
+        const matchesStart = !startDate || (test.date || "") >= startDate;
+        const matchesEnd = !endDate || (test.date || "") <= endDate;
+
+        return matchesKeyword && matchesAssessor && matchesStart && matchesEnd;
+      });
+    }
+
+    function renderMatrix() {
+      const wrap = document.getElementById("responseMatrix");
+      const filteredTests = getFilteredTests();
+      if (!db.tests.length) {
+        wrap.innerHTML = `<div class="empty">Belum ada data penilaian panelis.</div>`;
+        return;
+      }
+      if (!filteredTests.length) {
+        wrap.innerHTML = `<div class="empty">Tidak ada data penilaian yang cocok dengan pencarian atau rentang tanggal ini.</div>`;
+        return;
+      }
+      const rows = paginatedItems("matrix", filteredTests).map(test => {
+        const sample = sampleByCode(test.sampleCode);
+        const rubric = rubrics[sample?.sampleType] || [];
+        const scores = rubric.map((criterion, index) => `<div>${esc(criterion.group)} - ${esc(criterion.name)}: <strong>${esc(test.scores?.[`c${index}`] ?? "-")}</strong></div>`).join("");
+        return `<tr>
+          <td>${esc(test.sampleCode)}</td>
+          <td>${esc(sample?.commodity || "-")}</td>
+          <td>${esc(test.panelist)}</td>
+          <td>${esc(test.date)}</td>
+          <td>${scores}</td>
+          <td><strong>${fmt(testAverage(test))}</strong></td>
+          <td><button class="btn danger" onclick='deleteTest(${jsArg(test.id)})'>Hapus</button></td>
+        </tr>`;
+      }).join("");
+      wrap.innerHTML = `<div class="scroll"><table>
+        <thead><tr><th>Kode</th><th>Komoditi</th><th>Panelis</th><th>Tanggal</th><th>Skor Parameter</th><th>Rerata Panelis</th><th>Aksi</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div><div id="matrixPagination"></div>`;
+      renderPagination("matrix", filteredTests.length);
+    }
+
+    function renderResults() {
+      const out = document.getElementById("resultsRows");
+      const testedSamples = db.samples.filter(s => testsForSample(s.code).length > 0);
+      if (!testedSamples.length) {
+        out.innerHTML = `<tr><td colspan="6"><div class="empty">Belum ada sampel yang diuji.</div></td></tr>`;
+        renderPagination("results", 0);
+        return;
+      }
+      out.innerHTML = paginatedItems("results", testedSamples).map(s => {
+        const stats = statsForSample(s.code);
+        return `<tr>
+          <td><strong>${esc(s.code)}</strong></td>
+          <td>${esc(s.commodity)}</td>
+          <td>${stats.n}</td>
+          <td>${fmt(stats.avg)}</td>
+          <td>${stats.pass ? '<span class="pill">Memenuhi</span>' : '<span class="pill warn">Tidak Memenuhi</span>'}</td>
+          <td><button class="btn" onclick='openReportForSample(${jsArg(s.code)})'>Lihat Laporan</button></td>
+        </tr>`;
+      }).join("");
+      renderPagination("results", testedSamples.length);
+    }
+
+    window.openReportForSample = function(code) {
+      document.querySelectorAll('.nav button').forEach(item => item.classList.remove('active'));
+      const btn = document.querySelector('.nav button[data-view="reports"]');
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.view').forEach(view => view.classList.add('hidden'));
+      const viewEl = document.getElementById('view-reports');
+      if (viewEl) viewEl.classList.remove('hidden');
+      document.getElementById('pageTitle').textContent = 'Laporan Hasil Uji Sementara';
+      document.getElementById('pageLead').textContent = 'Buat laporan sementara berisi informasi umum, matriks respon, perhitungan statistik, kesimpulan, rekomendasi, dan pengesahan.';
+      if (reportSample) reportSample.value = code;
+      reportCalculated = true;
+      renderReport();
+    }
+
+    function renderReportResults() {
+      const out = document.getElementById('reportResultsRows');
+      const samplesWithTests = db.samples.filter(s => testsForSample(s.code).length > 0);
+      if (!samplesWithTests.length) {
+        out.innerHTML = `<tr><td colspan="6"><div class="empty">Belum ada laporan hasil uji.</div></td></tr>`;
+        renderPagination("reportResults", 0);
+        return;
+      }
+      out.innerHTML = paginatedItems("reportResults", samplesWithTests).map(s => {
+        const stats = statsForSample(s.code);
+        return `<tr>
+          <td><strong>${esc(s.code)}</strong></td>
+          <td>${esc(s.commodity)}</td>
+          <td>${stats.n}</td>
+          <td>${fmt(stats.avg)}</td>
+          <td>${esc(stats.tDecision || (stats.n < 2 ? 'Data belum cukup' : (stats.pass ? 'Memenuhi' : 'Tidak Memenuhi')))}</td>
+          <td>
+            <div class="actions" style="margin:0">
+              <button class="btn" onclick='openFinalReportForSample(${jsArg(s.code)})'>Lihat Laporan Akhir</button>
+              <button class="btn secondary" type="button" onclick='openSampleForEdit(${jsArg(s.code)})'>Edit</button>
+              <button class="btn danger" type="button" onclick='deleteSample(${jsArg(s.code)})'>Hapus</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+      renderPagination("reportResults", samplesWithTests.length);
+    }
+
+    window.openFinalReportForSample = function(code) {
+      document.querySelectorAll('.nav button').forEach(item => item.classList.remove('active'));
+      const btn = document.querySelector('.nav button[data-view="finalReport"]');
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.view').forEach(view => view.classList.add('hidden'));
+      const viewEl = document.getElementById('view-finalReport');
+      if (viewEl) viewEl.classList.remove('hidden');
+      document.getElementById('pageTitle').textContent = 'Laporan Hasil Uji';
+      document.getElementById('pageLead').textContent = 'Tampilkan ringkasan hasil pengujian sensori per parameter atau atribut dengan rerata skor, standar deviasi, rentang skor, dan kesimpulan statistik.';
+      if (finalReportSample) finalReportSample.value = code;
+      finalReportCalculated = true;
+      renderFinalReport();
+    }
+
+    function renderReport() {
+      const out = document.getElementById("reportOutput");
+      const code = reportSample.value || db.samples[0]?.code;
+      const sample = sampleByCode(code);
+      if (!sample) {
+        out.innerHTML = `<div class="empty">Belum ada sampel untuk dibuat laporan.</div>`;
+        return;
+      }
+      if (!reportCalculated) {
+        out.innerHTML = `<div class="empty">Pilih kode sampel, lalu tekan tombol Hitung Hasil untuk menampilkan rerata asesor, analisis statistik, kesimpulan, dan laporan siap cetak.</div>`;
+        return;
+      }
+      const tests = testsForSample(code);
+      const rubric = rubrics[sample.sampleType] || [];
+      const stats = statsForSample(code);
+      const officer = document.getElementById("qualityOfficer").value || "Nama";
+      const officerNip = document.getElementById("qualityOfficerNip").value || "NIP";
+      const matrixRows = tests.map((test, idx) => {
+        const scoreText = rubric.map((item, index) => `${item.group} - ${item.name}: ${test.scores?.[`c${index}`] ?? "-"}`).join("; ");
+        return `<tr>
+          <td style="width:34px">${idx + 1}</td>
+          <td style="width:120px">${esc(test.panelist)}</td>
+          <td>${esc(scoreText)}</td>
+          <td style="width:64px"><strong>${fmt(testAverage(test))}</strong></td>
+        </tr>`;
+      }).join("");
+      const recommendation = stats.n < 2
+        ? "Tambahkan minimal dua data panelis agar standar deviasi dan uji t dapat dihitung."
+        : stats.pass
+          ? "Produk memenuhi acuan mutu sensori. Standar deviasi lebih kecil dari 1 dan hasil uji t satu sampel tidak menunjukkan rata-rata di bawah standar."
+          : "Produk belum dapat dinyatakan memenuhi acuan mutu. Tinjau ulang mutu sampel, konsistensi panelis, atau ulangi pengujian sesuai prosedur.";
+      out.innerHTML = `<div class="report">
+        <div class="letterhead">
+          <img class="letterhead-logo" src="file:///C:/Users/HP/Downloads/Logo_Badan_Karantina_Indonesia%20(1).png" alt="Logo Badan Karantina Indonesia">
+          <div>
+            <strong>Badan Karantina Indonesia</strong>
+            <span>Balai Karantina Hewan Ikan dan Tumbuhan Sulawesi Tenggara</span>
+            <span>Laboratorium Penguji</span>
+          </div>
+          <div class="letterhead-spacer" aria-hidden="true"></div>
+        </div>
+        <h3>Laporan Hasil Uji Sementara Sensori Produk Perikanan</h3>
+        <h4>A. Informasi Umum</h4>
+        <div class="scroll"><table>
+          <tbody>
+            <tr><th>Tanggal pengujian</th><td>${esc(sample.date || "-")}</td><th>Lokasi pengambilan data</th><td>${esc(sample.location)}</td></tr>
+            <tr><th>Produk yang diuji</th><td>${esc(sample.commodity)}</td><th>Kode sampel</th><td>${esc(sample.code)}</td></tr>
+            <tr><th>Kondisi sampel</th><td>${esc(sample.condition)}</td><th>Jenis sampel</th><td>${esc(sample.sampleType)}</td></tr>
+            <tr><th>Jumlah sampel</th><td>${esc(sample.sampleCount || "-")}</td><th>Jumlah asesor sensori</th><td>${stats.n}</td></tr>
+            <tr><th>Suhu ruangan</th><td>${esc(sample.roomTemp || "-")} °C</td><th>Suhu sampel</th><td>${esc(sample.sampleTemp || "-")} °C</td></tr>
+            <tr><th>Nama pemohon</th><td>${esc(sample.applicant)}</td><th>Wadah</th><td>${esc(sample.container || "-")}</td></tr>
+            <tr><th>Persiapan</th><td colspan="3">${esc(sample.notes || testGuidance[sample.location] || "-")}</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4 style="margin-top:18px">B. Data Hasil Pengujian (Matriks Respon)</h4>
+        <div class="scroll"><table>
+          <thead><tr><th style="width:34px">No</th><th style="width:120px">Panelis/Asesor</th><th>Nilai Parameter</th><th style="width:64px">Rerata</th></tr></thead>
+          <tbody>${matrixRows || `<tr><td colspan="4">Belum ada data penilaian.</td></tr>`}</tbody>
+        </table></div>
+
+        <h4 style="margin-top:18px">C. Analisis Statistik Uji t-Satu Sampel</h4>
+        <p>Nilai akhir dihitung dari rerata nilai setiap panelis/asesor. Jika lebih dari satu panelis menilai sampel yang sama, seluruh rerata panelis dirata-ratakan kembali menjadi nilai mutu sampel.</p>
+        <div class="scroll"><table>
+          <tbody>
+            <tr><th>Rerata (x̄)</th><td>${fmt(stats.avg)}</td><th>Standar deviasi (s)</th><td>${fmt(stats.deviation)}</td></tr>
+            <tr><th>Rentang skor</th><td>${stats.range}</td><th>n / df</th><td>${stats.n} / ${stats.df >= 0 ? stats.df : "-"}</td></tr>
+            <tr><th>Standar mutu (μ)</th><td>${fmt(stats.standard, 1)}</td><th>t hitung</th><td>${stats.tHitung === null ? "-" : fmt(stats.tHitung, 3)}</td></tr>
+            <tr><th>t tabel satu sisi α 5%</th><td>${stats.critical === null ? "-" : fmt(stats.critical, 3)}</td><th>Keputusan</th><td>${esc(stats.tDecision)}</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4 style="margin-top:18px">D. Kesimpulan Kategori Mutu dan Rekomendasi</h4>
+        <p><strong class="${stats.pass ? "" : "pill fail"}">${stats.pass ? "Memenuhi standar mutu" : "Perlu tindak lanjut"}</strong></p>
+        <p>${esc(recommendation)}</p>
+
+        <div class="signature">
+          <div></div>
+          <div class="signature-card">
+            <div class="signature-title">Penanggung Jawab Mutu</div>
+            <div class="signature-name">${esc(officer)}</div>
+            <div class="signature-nip">${esc(officerNip)}</div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function renderFinalReport() {
+      const out = document.getElementById("finalReportOutput");
+      const code = finalReportSample.value || db.samples[0]?.code;
+      const sample = sampleByCode(code);
+      if (!sample) {
+        out.innerHTML = `<div class="empty">Belum ada sampel untuk dibuat laporan hasil uji.</div>`;
+        return;
+      }
+      if (!finalReportCalculated) {
+        out.innerHTML = `<div class="empty">Pilih kode sampel, lalu tekan tombol Hitung Hasil untuk menampilkan ringkasan hasil pengujian sensori.</div>`;
+        return;
+      }
+      const rows = parameterSummaryForSample(code);
+      const stats = statsForSample(code);
+      const officer = document.getElementById("finalQualityOfficer").value || "Nama";
+      const officerNip = document.getElementById("finalQualityOfficerNip").value || "NIP";
+      const recommendation = stats.n < 2
+        ? "Tambahkan minimal dua data panelis agar standar deviasi dan uji t dapat dihitung."
+        : stats.pass
+          ? "Produk memenuhi acuan mutu sensori. Standar deviasi lebih kecil dari 1 dan hasil uji t satu sampel tidak menunjukkan rata-rata di bawah standar."
+          : "Produk belum dapat dinyatakan memenuhi acuan mutu. Tinjau ulang mutu sampel, konsistensi panelis, atau ulangi pengujian sesuai prosedur.";
+      out.innerHTML = `<div class="report">
+        <div class="letterhead">
+          <img class="letterhead-logo" src="file:///C:/Users/HP/Downloads/Logo_Badan_Karantina_Indonesia%20(1).png" alt="Logo Badan Karantina Indonesia">
+          <div>
+            <strong>Badan Karantina Indonesia</strong>
+            <span>Balai Karantina Hewan Ikan dan Tumbuhan Sulawesi Tenggara</span>
+            <span>Laboratorium Penguji</span>
+          </div>
+          <div class="letterhead-spacer" aria-hidden="true"></div>
+        </div>
+        <h3>Laporan Hasil Uji</h3>
+        <div class="scroll"><table>
+          <tbody>
+            <tr><th>Kode sampel</th><td>${esc(sample.code)}</td><th>Produk/Komoditi</th><td>${esc(sample.commodity)}</td></tr>
+            <tr><th>Nama pemohon</th><td>${esc(sample.applicant)}</td><th>Jenis sampel</th><td>${esc(sample.sampleType)}</td></tr>
+            <tr><th>Tanggal pengujian</th><td>${esc(sample.date || "-")}</td><th>Standar mutu minimum</th><td>${fmtId(numberValue(sample.qualityStandard, 7), 1)}</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4 style="margin-top:16px">B. RINGKASAN HASIL PENGUJIAN SENSORI</h4>
+        <div class="scroll"><table class="summary-table">
+          <thead>
+            <tr>
+              <th>Parameter / Atribut</th>
+              <th>Jumlah Asesor</th>
+              <th>Rerata Skor</th>
+              <th>Standar Deviasi</th>
+              <th>Rentang Skor</th>
+              <th>Kesimpulan Statistik</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(row => `<tr>
+              <td>${esc(row.parameter)}</td>
+              <td>${row.assessors}</td>
+              <td>${fmtId(row.avg)}</td>
+              <td>${fmtId(row.deviation)}</td>
+              <td>${esc(row.range)}</td>
+              <td class="${row.conclusion === "Memenuhi" ? "summary-pass" : "summary-fail"}">${esc(row.conclusion)}</td>
+            </tr>`).join("") || `<tr><td colspan="6">Belum ada data penilaian.</td></tr>`}
+          </tbody>
+        </table></div>
+
+        <h4 style="margin-top:16px">C. Analisis Statistik Uji t-Satu Sampel</h4>
+        <div class="scroll"><table>
+          <tbody>
+            <tr><th>Rerata (x̄)</th><td>${fmt(stats.avg)}</td><th>Standar deviasi (s)</th><td>${fmt(stats.deviation)}</td></tr>
+            <tr><th>Rentang skor</th><td>${stats.range}</td><th>n / df</th><td>${stats.n} / ${stats.df >= 0 ? stats.df : "-"}</td></tr>
+            <tr><th>Standar mutu (μ)</th><td>${fmt(stats.standard, 1)}</td><th>t hitung</th><td>${stats.tHitung === null ? "-" : fmt(stats.tHitung, 3)}</td></tr>
+            <tr><th>t tabel satu sisi α 5%</th><td>${stats.critical === null ? "-" : fmt(stats.critical, 3)}</td><th>Keputusan</th><td>${esc(stats.tDecision)}</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4 style="margin-top:16px">D. Kesimpulan Kategori Mutu dan Rekomendasi</h4>
+        <p><strong class="${stats.pass ? "" : "pill fail"}">${stats.pass ? "Memenuhi standar mutu" : "Perlu tindak lanjut"}</strong></p>
+        <p>${esc(recommendation)}</p>
+
+        <div class="signature">
+          <div></div>
+          <div class="signature-card">
+            <div class="signature-title">Penanggung Jawab Mutu</div>
+            <div class="signature-name">${esc(officer)}</div>
+            <div class="signature-nip">${esc(officerNip)}</div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function renderMetrics() {
+      document.getElementById("metricSamples").textContent = db.samples.length;
+      document.getElementById("metricTests").textContent = db.tests.length;
+      document.getElementById("metricPass").textContent = db.samples.filter(sample => statsForSample(sample.code).pass).length;
+      document.getElementById("metricUntested").textContent = db.samples.filter(sample => assessorCountForSample(sample.code) === 0).length;
+    }
+
+    function renderAll() {
+      renderSamples();
+      renderSampleSelects();
+      renderAssessors();
+      loadSettings();
+      renderMatrix();
+      renderUntestedSamples();
+      renderResults();
+      renderReportResults();
+      renderRegisteredAccounts();
+      renderMetrics();
+    }
+
+    window.editSample = function(code) {
+      const sample = sampleByCode(code);
+      if (!sample) return;
+      editingSampleCode = code;
+      Object.entries(sample).forEach(([key, value]) => {
+        if (sampleForm.elements[key]) sampleForm.elements[key].value = value;
+      });
+      document.getElementById("saveSampleBtn").lastChild.textContent = " Perbarui Sampel";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.deleteSample = function(code) {
+      if (!confirm(`Hapus sampel ${code} dan seluruh data pengujiannya?`)) return;
+      db.samples = db.samples.filter(sample => sample.code !== code);
+      db.tests = db.tests.filter(test => test.sampleCode !== code);
+      saveDb();
+    };
+
+    window.deleteTest = function(id) {
+      if (!confirm("Hapus data penilaian ini?")) return;
+      db.tests = db.tests.filter(test => test.id !== id);
+      saveDb();
+    };
+
+    window.processTestingSample = function(code) {
+      const sample = sampleByCode(code);
+      if (!sample) return;
+      document.querySelectorAll(".nav button").forEach(item => item.classList.remove("active"));
+      document.querySelector('.nav button[data-view="tests"]')?.classList.add("active");
+      document.querySelectorAll(".view").forEach(view => view.classList.add("hidden"));
+      document.getElementById("view-tests")?.classList.remove("hidden");
+      document.getElementById("pageTitle").textContent = "Data Pengujian";
+      document.getElementById("pageLead").textContent = "Isi lembar penilaian sensori berdasarkan jenis sampel. Setiap panelis menghasilkan rerata skor yang masuk ke matriks respon.";
+      testSampleSelect.value = code;
+      renderRubric();
+      testForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    sampleForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const data = formData(sampleForm);
+      const duplicate = db.samples.some(sample => sample.code === data.code && sample.code !== editingSampleCode);
+      if (duplicate) {
+        alert("Kode sampel sudah digunakan.");
+        return;
+      }
+      if (editingSampleCode) {
+        db.samples = db.samples.map(sample => sample.code === editingSampleCode ? data : sample);
+        db.tests = db.tests.map(test => test.sampleCode === editingSampleCode ? { ...test, sampleCode: data.code } : test);
+      } else {
+        db.samples.push(data);
+      }
+      editingSampleCode = null;
+      sampleForm.reset();
+      setDefaultDates();
+      document.getElementById("saveSampleBtn").lastChild.textContent = " Simpan Sampel";
+      saveDb();
+    });
+
+    document.getElementById("resetSampleBtn").addEventListener("click", () => {
+      editingSampleCode = null;
+      sampleForm.reset();
+      setDefaultDates();
+      sampleForm.elements.qualityStandard.value = 7;
+      sampleForm.elements.sampleCount.value = 1;
+      document.getElementById("saveSampleBtn").lastChild.textContent = " Simpan Sampel";
+    });
+
+    testForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const data = formData(testForm);
+      const assessor = assessorById(data.panelistId);
+      if (!assessor) {
+        alert("Pilih panelis / asesor yang valid sebelum menyimpan penilaian.");
+        return;
+      }
+      const alreadyTested = db.tests.some(test => test.sampleCode === data.sampleCode && (test.panelistId === assessor.id || (!test.panelistId && test.panelist === assessor.name)));
+      if (alreadyTested) {
+        alert("Anda sudah melakukan pengujian pada sampel ini.");
+        return;
+      }
+      const rubric = rubricForSample(data.sampleCode);
+      const scores = {};
+      rubric.forEach((_, index) => {
+        scores[`c${index}`] = Number(data[`c${index}`]);
+      });
+      db.tests.push({ id: uid(), sampleCode: data.sampleCode, panelistId: assessor.id, panelist: assessor.name, date: data.date || today(), scores });
+      testForm.reset();
+      testForm.elements.date.value = today();
+      testForm.elements.sampleCode.value = data.sampleCode;
+      renderRubric();
+      saveDb();
+    });
+
+    document.getElementById("resetTestBtn").addEventListener("click", () => {
+      const selected = testForm.elements.sampleCode.value;
+      testForm.reset();
+      testForm.elements.date.value = today();
+      testForm.elements.sampleCode.value = selected;
+      renderRubric();
+    });
+    document.getElementById("resetAssessorBtn").addEventListener("click", resetAssessorForm);
+    assessorForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const data = formData(assessorForm);
+      if (!data.name || !data.nip) {
+        alert("Lengkapi nama dan NIP panelis/asesor.");
+        return;
+      }
+      if (db.assessors.some(assessor => assessor.nip === data.nip && assessor.id !== editingAssessorId)) {
+        alert("NIP sudah terdaftar untuk panelis/asesor lain.");
+        return;
+      }
+      if (editingAssessorId) {
+        db.assessors = db.assessors.map(assessor => assessor.id === editingAssessorId ? { ...assessor, name: data.name, nip: data.nip } : assessor);
+      } else {
+        db.assessors.push({ id: uid(), name: data.name, nip: data.nip });
+      }
+      resetAssessorForm();
+      saveDb();
+    });
+
+    testSampleSelect.addEventListener("change", renderRubric);
+    [testSearchInput, testDateStartInput, testDateEndInput].filter(Boolean).forEach(input => {
+      input.addEventListener("input", () => {
+        paginationState.matrix.page = 1;
+        renderMatrix();
+      });
+      input.addEventListener("change", () => {
+        paginationState.matrix.page = 1;
+        renderMatrix();
+      });
+    });
+    reportSample.addEventListener("change", () => {
+      reportCalculated = false;
+      renderReport();
+    });
+    if (qualityOfficerAssessor) {
+      qualityOfficerAssessor.addEventListener("change", () => {
+        const assessor = assessorById(qualityOfficerAssessor.value);
+        db.settings.qualityOfficerAssessorId = qualityOfficerAssessor.value;
+        if (assessor) {
+          db.settings.qualityOfficer = assessor.name;
+          db.settings.qualityOfficerNip = assessor.nip;
+        } else {
+          db.settings.qualityOfficer = "";
+          db.settings.qualityOfficerNip = "";
+        }
+        saveDb(false);
+        loadSettings();
+        renderReport();
+      });
+    }
+    if (qualityOfficerInput) {
+      qualityOfficerInput.addEventListener("input", () => {
+        db.settings.qualityOfficer = qualityOfficerInput.value;
+        db.settings.qualityOfficerAssessorId = "";
+        saveDb(false);
+        renderReport();
+      });
+    }
+    if (qualityOfficerNipInput) {
+      qualityOfficerNipInput.addEventListener("input", () => {
+        db.settings.qualityOfficerNip = qualityOfficerNipInput.value;
+        db.settings.qualityOfficerAssessorId = "";
+        saveDb(false);
+        renderReport();
+      });
+    }
+    if (testAssessorFilter) {
+      testAssessorFilter.addEventListener("change", () => {
+        paginationState.matrix.page = 1;
+        renderMatrix();
+      });
+    }
+    finalReportSample.addEventListener("change", () => {
+      finalReportCalculated = false;
+      renderFinalReport();
+    });
+    if (finalQualityOfficerAssessor) {
+      finalQualityOfficerAssessor.addEventListener("change", () => {
+        const assessor = assessorById(finalQualityOfficerAssessor.value);
+        db.settings.finalQualityOfficerAssessorId = finalQualityOfficerAssessor.value;
+        if (assessor) {
+          db.settings.finalQualityOfficer = assessor.name;
+          db.settings.finalQualityOfficerNip = assessor.nip;
+        } else {
+          db.settings.finalQualityOfficer = "";
+          db.settings.finalQualityOfficerNip = "";
+        }
+        saveDb(false);
+        loadSettings();
+        renderFinalReport();
+      });
+    }
+    if (finalQualityOfficerInput) {
+      finalQualityOfficerInput.addEventListener("input", () => {
+        db.settings.finalQualityOfficer = finalQualityOfficerInput.value;
+        db.settings.finalQualityOfficerAssessorId = "";
+        saveDb(false);
+        renderFinalReport();
+      });
+    }
+    if (finalQualityOfficerNipInput) {
+      finalQualityOfficerNipInput.addEventListener("input", () => {
+        db.settings.finalQualityOfficerNip = finalQualityOfficerNipInput.value;
+        db.settings.finalQualityOfficerAssessorId = "";
+        saveDb(false);
+        renderFinalReport();
+      });
+    }
+    document.getElementById("calculateReportBtn").addEventListener("click", () => {
+      if (!reportSample.value) {
+        alert("Pilih sampel terlebih dahulu.");
+        return;
+      }
+      reportCalculated = true;
+      renderReport();
+    });
+    document.getElementById("calculateFinalReportBtn").addEventListener("click", () => {
+      if (!finalReportSample.value) {
+        alert("Pilih sampel terlebih dahulu.");
+        return;
+      }
+      finalReportCalculated = true;
+      renderFinalReport();
+    });
+    document.getElementById("printBtn").addEventListener("click", () => {
+      if (!reportCalculated) {
+        alert("Tekan tombol Hitung Hasil terlebih dahulu sebelum mencetak laporan.");
+        return;
+      }
+      window.print();
+    });
+    document.getElementById("printFinalBtn").addEventListener("click", () => {
+      if (!finalReportCalculated) {
+        alert("Tekan tombol Hitung Hasil terlebih dahulu sebelum mencetak laporan.");
+        return;
+      }
+      window.print();
+    });
+
+    document.querySelectorAll(".nav button").forEach(button => {
+      button.addEventListener("click", () => {
+        if (button.dataset.view === "accounts" && !isAdmin) return;
+        document.querySelectorAll(".nav button").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        document.querySelectorAll(".view").forEach(view => view.classList.add("hidden"));
+        document.getElementById(`view-${button.dataset.view}`).classList.remove("hidden");
+        const labels = {
+          samples: ["Input Data Sampel", "Kelola kode sampel, komoditi, pemohon, jenis sampel, wadah, kondisi, lokasi, suhu, dan informasi pengujian sesuai format pelaporan sensori produk perikanan."],
+          tests: ["Data Pengujian", "Isi lembar penilaian sensori berdasarkan jenis sampel. Setiap panelis menghasilkan rerata skor yang masuk ke matriks respon."],
+          results: ["Hasil Data Sampel", "Lihat ringkasan dan status sampel yang sudah diuji."],
+          reportResults: ["Hasil Data Laporan Hasil Uji", "Lihat tabel laporan hasil uji akhir per sampel."],
+          assessors: ["Data Panelis / Asesor", "Kelola nama dan NIP panelis atau asesor yang digunakan pada data pengujian dan penanggung jawab mutu."],
+          reports: ["Laporan Hasil Uji Sementara", "Buat laporan sementara berisi informasi umum, matriks respon, perhitungan statistik, keputusan uji t satu sampel, kesimpulan, rekomendasi, dan pengesahan."],
+          finalReport: ["Laporan Hasil Uji", "Tampilkan ringkasan hasil pengujian sensori per parameter atau atribut dengan rerata skor, standar deviasi, rentang skor, dan kesimpulan statistik."]
+        };
+        document.getElementById("pageTitle").textContent = labels[button.dataset.view][0];
+        document.getElementById("pageLead").textContent = labels[button.dataset.view][1];
+        if (button.dataset.view === "reports") renderReport();
+        if (button.dataset.view === "tests") renderUntestedSamples();
+        if (button.dataset.view === "results") renderResults();
+        if (button.dataset.view === "reportResults") renderReportResults();
+        if (button.dataset.view === "assessors") renderAssessors();
+        if (button.dataset.view === "accounts") renderRegisteredAccounts();
+        if (button.dataset.view === "finalReport") renderFinalReport();
+      });
+    });
+
+    if (accountForm) {
+      accountForm.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!isAdmin) return;
+        const data = formData(accountForm);
+        if (data.username === ADMIN_USERNAME || data.email === ADMIN_USERNAME) {
+          alert("Username ini khusus untuk admin.");
+          return;
+        }
+        const users = getRegisteredUsers();
+        const duplicate = users.some(user => accountKey(user) !== editingAccountKey && (user.username === data.username || user.email === data.email));
+        if (duplicate) {
+          alert("Username atau email sudah digunakan akun lain.");
+          return;
+        }
+        if (editingAccountKey) {
+          saveRegisteredUsers(users.map(user => accountKey(user) === editingAccountKey ? data : user));
+        } else {
+          saveRegisteredUsers([...users, data]);
+        }
+        resetAccountForm();
+      });
+    }
+
+    document.getElementById("resetAccountBtn")?.addEventListener("click", resetAccountForm);
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob(["\ufeff" + buildExcelHtml()], { type: "application/vnd.ms-excel;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `database-organoleptik-${today()}.xls`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    document.getElementById("exportSamplesBtn")?.addEventListener("click", () => {
+      const blob = new Blob(["\ufeff" + buildSamplesExcelHtml()], { type: "application/vnd.ms-excel;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `data-sampel-${today()}.xls`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    document.getElementById("exportResultsBtn")?.addEventListener("click", () => {
+      const blob = new Blob(["\ufeff" + buildResultsExcelHtml()], { type: "application/vnd.ms-excel;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `hasil-data-sampel-${today()}.xls`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    document.getElementById("exportSampleListBtn")?.addEventListener("click", () => {
+      const blob = new Blob(["\ufeff" + buildSampleListExcelHtml()], { type: "application/vnd.ms-excel;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `daftar-sampel-${today()}.xls`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    document.getElementById("exportReportResultsBtn").addEventListener("click", () => {
+      const blob = new Blob(["\ufeff" + buildReportResultsExcel()], { type: "application/vnd.ms-excel;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `laporan-hasil-uji-${today()}.xls`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    document.getElementById("importFile").addEventListener("change", event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const importedSamples = parseSampleExcelText(String(reader.result || ""));
+          if (!importedSamples.length) throw new Error("Format tidak sesuai");
+          const result = mergeImportedSamples(importedSamples);
+          alert(`Impor selesai. ${result.added} sampel baru ditambahkan, ${result.skipped} sampel dilewati karena kode sampel sudah ada. Data lama tetap tersimpan.`);
+        } catch (error) {
+          alert("File Excel tidak valid. Gunakan file ekspor Excel Data Sampel dengan kolom Kode Sampel, Nama Komoditi, Nama Pemohon, Jenis Sampel, dan kolom form input data sampel lainnya.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    });
+
+    fillSelectOptions();
+    setDefaultDates();
+    setupAdminAccess();
+    renderAll();
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Akun - Aplikasi Pengujian</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main>
+    <div class="login-brand">
+      <img src="file:///C:/Users/HP/Downloads/Logo_Badan_Karantina_Indonesia%20(1).png" alt="Logo Badan Karantina Indonesia">
+      <strong>Badan Karantina Indonesia</strong>
+      <span>Aplikasi Pengujian Organoleptik</span>
+    </div>
+    <section class="card">
+      <h1>Buat Akun Baru</h1>
+      <p>Daftarkan akun Anda untuk mulai menggunakan aplikasi.</p>
+      <div class="auth-logo">
+        <div class="auth-logo-mark">
+          <img src="file:///C:/Users/HP/Downloads/Logo_Badan_Karantina_Indonesia%20(1).png" alt="">
+        </div>
+        <div>
+          <strong>Laboratorium Penguji</strong>
+          <span>Balai Karantina Sulawesi Tenggara</span>
+        </div>
+      </div>
+      <form id="registerForm">
+        <label>
+          Nama Lengkap
+          <input type="text" name="name" placeholder="Nama lengkap" required>
+        </label>
+        <label>
+          Username
+          <input type="text" name="username" placeholder="username" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="nama@email.com" required>
+        </label>
+        <label>
+          Kata Sandi
+          <input type="password" name="password" placeholder="Minimal 6 karakter" required>
+        </label>
+        <label>
+          Konfirmasi Kata Sandi
+          <input type="password" name="confirmPassword" placeholder="Ulangi kata sandi" required>
+        </label>
+        <button type="submit">Daftar</button>
+      </form>
+      <div class="secondary-link">Sudah punya akun? <a href="login.html">Masuk</a></div>
+      <div id="registerMessage" class="message" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>
